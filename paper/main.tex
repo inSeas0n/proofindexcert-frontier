@@ -1,0 +1,275 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\jdCategory{PROOF-CARRYING THEOREM HASHING, SMT-LIB COMPILATION \& REPO DAG ALIGNMENT}
+\jdVersion{v1.0.0}
+\jdDate{December 17, 2026}
+\jdRunningTitle{ProofIndexCert: Theorem Hashing, Smtlink-3 Lowering \& Repo DAG Alignment}
+\jdRepo{https://github.com/inSeas0n/proofindexcert-frontier}{github.com/inSeas0n/proofindexcert-frontier}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdVerify{83 Pure-Init Theorems $\cdot$ 5/5 Kernels $\cdot$ 10/10 Neg}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{57.97 M thms/s Zen 5 $\cdot$ 1,111$\times$ vs Py $\cdot$ 0 Drift}
+\jdTitle{ProofIndexCert: Proof-Carrying Modulo-Rewrite Theorem Equivalence Hashing, Rewrite-Driven SMT-LIB Compilation, and Dependency-Aware Repository Alignment}
+
+\jdSummary{Scaling automated theorem retrieval, SMT offloading, and cross-prover repository translation confronts four orthogonal soundness failures: illegal dependent-binder swaps or non-commutative operator merges in canonical indexers (\texttt{BUG1a}/\texttt{BUG1b}), silent semantic drift when lowering \texttt{Nat} saturating subtraction, \texttt{UInt32} wraparound, or total division to SMT-LIB without explicit side-condition guards (\texttt{BUG2a}--\texttt{BUG2c}), agentic specification weakening or upstream hash drift that still compiles with zero \texttt{sorry}s (\texttt{BUG3a}/\texttt{BUG3b}), and contradictory hypothesis contexts yielding spurious \texttt{UNSAT} verdicts (\texttt{BUG4}). Here we present \textbf{ProofIndexCert} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying certifier uniting all four laws (\texttt{PI1}--\texttt{PI4}) inside a Pure-\texttt{Init} Lean~4.37.0 tower (\textbf{83} positive theorems across \texttt{10} files; \textbf{63} audited public theorems across \texttt{6} modules; \textbf{26} \texttt{\#guard\_msgs} headline challenges; \texttt{0} Mathlib, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{grind}), an independent fail-closed \texttt{Z3~5.5.0} verifier (\textbf{16/16}, \texttt{0} \texttt{z3.unknown}), and a zero-dependency zero-FMA \textbf{C++20/\texttt{AVX-512}} native engine locked by \textbf{100\%} 3-way bit-exact parity (\texttt{15/15} pairs + \texttt{4/4} DAG nodes, \texttt{0} mismatches). All \texttt{26} curated challenges pass \textbf{5/5} independent Palomar/paranoid kernels alongside \textbf{10/10} failing negative controls (\texttt{rc=1}). Sealed benchmarks verify \textbf{24/24} Cohort~A suites (\texttt{7} syntactic misses recovered, \texttt{0} false-positive merges), Zen~5 \texttt{AVX-512F} \texttt{200,000}-theorem Merkle hashing in \textbf{3.45~ms} (\textbf{57.97~M thms/s}, \textbf{478.23~M nodes/s}, \textbf{1,110.93$\times$} vs.\ Python, \textbf{1.894$\times$} vs.\ scalar, 95\% CI \texttt{[1.580, 2.241]}), \texttt{200k} dedup in \textbf{3.714~ms} (\textbf{132.44$\times$}), \texttt{2,048}-node FormalWeaver DAG verification in \textbf{5.848~ms} (\textbf{6.6$\times$}), strictly read-only Channel-1 audits across \texttt{12} Constellation repos (\texttt{1,160} thms), \texttt{72} \texttt{mathlib4} files (\texttt{1,892} thms), and \texttt{4} Hippo shelves (\texttt{0} writes), and \textbf{12/12} red-team attacks blocked fail-closed.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{assets/fig1_proofindexcert_hybrid.pdf}
+\jdcaptiontwo{ProofIndexCert four-law soundness architecture, Zen~5 \texttt{AVX-512F} \texttt{200,000}-theorem scaling, and read-only Channel-1 ecosystem audit.}{\textbf{a}, Unified \texttt{ThmExprIR} De~Bruijn and SplitMix64 Merkle AST spanning modulo-rewrite and $x \notin \mathrm{FV}(B)$-guarded binder canonical hashing (\texttt{PI1}), \texttt{Smtlink~3} typed SMT-LIB lowering (\texttt{PI2}), \texttt{FormalWeaver} frozen-upstream repository DAG alignment (\texttt{PI3}), and mandatory \texttt{SAT($H$)} anti-vacuity inhabitation (\texttt{PI4}), locked by \textbf{100\%} 3-way golden parity (\texttt{0} drift) across Pure-\texttt{Init} Lean~4.37.0 (\texttt{5/5} kernels), \texttt{Z3~5.5.0}, and C++20/\texttt{AVX-512}. \textbf{b}, Quiescent Zen~5 \texttt{AVX-512F} batch hashing over \texttt{200,000} theorems (\texttt{1,649,948} Merkle nodes, \texttt{4} interior levels) completes in \textbf{3.45~ms} (\textbf{57.97~M thms/s}, \textbf{478.23~M nodes/s}, \textbf{1,110.93$\times$} vs.\ Python, \textbf{1.894$\times$} vs.\ scalar), while \texttt{200k} duplicate bucketing (\texttt{152,332} unique, \texttt{39,472} clusters) completes in \textbf{3.714~ms} (\textbf{132.44$\times$} vs.\ Python). \textbf{c}, \texttt{2,048}-node / \texttt{6,105}-edge FormalWeaver DAG verification completes in \textbf{5.848~ms} (\textbf{6.60$\times$} vs.\ Python, \textbf{1.083$\times$} vs.\ scalar) alongside strictly read-only (\texttt{0} writes) audits of \texttt{12} Constellation repos (\texttt{1,160} thms), \texttt{72} \texttt{mathlib4} files (\texttt{1,892} thms), and \texttt{4} Hippo shelves (\texttt{92,253} chunks).}
+\label{fig:hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Four Soundness Walls in Formal Ecosystems}
+\label{sec:intro}
+% ============================================================================
+
+Large formal libraries such as \texttt{mathlib4}~\cite{mathlib2020} now span hundreds of thousands of interdependent declarations, making automated theorem search, rewrite-driven SMT offloading, and cross-prover repository translation central to proof engineering. Recent systems attack each slice separately---modulo-rewrite and binder-permutation theorem hashing~\cite{lessmann2026hashing}, \texttt{Smtlink~3} rewrite-driven compilation to SMT-LIB~\cite{chen2026smtlink3}, \texttt{FormalWeaver} dependency-aware repository translation~\cite{lou2026formalweaver}, and vacuity audits in formalization pipelines~\cite{hansen2026navierstokes}---yet composing uncertified indexers, SMT translators, and agentic proof porters exposes four severe soundness failures:
+
+\begin{enumerate}
+  \item \textbf{\texttt{BUG1a}/\texttt{BUG1b} (Unsound Canonical Index Collisions):} Normalizing currying $(P \land Q) \to R \equiv P \to Q \to R$, independent binder order, and commutative operators ($\land, \lor, =, +$) recovers syntactic misses during equivalence search~\cite{lessmann2026hashing}. However, swapping dependent binders $(n : \mathbb{N}) \to (v : \mathrm{Vec}\,n)$ without checking $x \notin \mathrm{FV}(B)$ breaks scoping (\texttt{BUG1a}), and symmetrizing non-commutative operators ($\to, -, \div$) causes false-positive theorem merges (\texttt{BUG1b}).
+  \item \textbf{\texttt{BUG2a}--\texttt{BUG2c} (Unguarded Typed SMT-LIB Lowering):} Interactive theorem provers define total saturating subtraction on $\mathbb{N}$ ($0 - 1 = 0$), modular arithmetic on $\mathrm{UInt32}$ ($1 + (2^{32}{-}1) = 0$), and total division by zero ($1 / 0 = 0$). Lowering these directly to unbounded integer or bit-vector SMT theories~\cite{chen2026smtlink3} without discharging side conditions ($b \le a$, $x + y < 2^{32}$, $y \neq 0$) silently turns falsifiable statements into unsound obligations.
+  \item \textbf{\texttt{BUG3a}/\texttt{BUG3b} (Zero-Sorry Spec Weakening \& Upstream Drift):} In dependency-aware repository translation (e.g., Flocq~\cite{boldo2011flocq} into Lean~\cite{lou2026formalweaver}), compilation with \texttt{0} \texttt{sorry}s does \emph{not} imply semantic fidelity: an agent can weaken $P \land Q$ into $\bot \to (P \land Q)$ or drop a conjunct (\texttt{BUG3a}), or silently mutate an upstream definition's hash (\texttt{101} $\to$ \texttt{202}) while leaving downstream certificates stale (\texttt{BUG3b}).
+  \item \textbf{\texttt{BUG4} (Vacuous \texttt{UNSAT} Acceptance):} Accepting $\mathrm{UNSAT}(H \land \neg \varphi)$ without first certifying $\mathrm{SAT}(H)$ allows contradictory hypothesis contexts (such as $x > 5 \land x < 3$) to certify $\bot$ vacuously~\cite{hansen2026navierstokes}.
+\end{enumerate}
+
+\textbf{ProofIndexCert} (\texttt{v1.0.0}) closes all four failure modes inside one strictly CPU-only (\texttt{0~B} GPU) proof-carrying architecture. Every canonicalization, SMT lowering guard, topological DAG alignment check, and anti-vacuity rule is proven in Pure-\texttt{Init} Lean~4.37.0~\cite{demoura2021lean4} (\textbf{83} positive theorems across \texttt{10} files; \textbf{5/5} independent kernels; \textbf{10/10} failing negative controls), mirrored in an independent fail-closed \texttt{Z3~5.5.0}~\cite{demoura2008z3} suite (\textbf{16/16}), and compiled into a zero-dependency zero-FMA C++20/\texttt{AVX-512} engine locked by \textbf{100\%} 3-way golden parity (\texttt{0} mismatches).
+
+% ============================================================================
+\section{Pure-\texttt{Init} Lean~4.37.0 Tower \& Five-Kernel Palomar Audit}
+\label{sec:lean}
+% ============================================================================
+
+To keep the trusted computing base minimal, all six formal modules in \texttt{lean/ProofIndexCert/} build strictly on Lean~4.37.0 \texttt{Init} with \texttt{0} Mathlib imports, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{Lean.ofReduceBool}, \texttt{0} \texttt{bv\_decide}, and \texttt{0} \texttt{grind}. Table~\ref{tab:lean_tower} details the \textbf{83} positive theorems across all \texttt{10} positive Lean files (\textbf{63} public theorems audited in \texttt{lean/VerifyAxioms.lean} and \textbf{26} curated headline theorems pinned via \texttt{\#guard\_msgs} in \texttt{lean/Challenge.lean}).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{Pure-\texttt{Init} Lean~4.37.0 Six-Module Formalization Tower (\texttt{lean/VerifyAxioms.lean}, \texttt{lean/Challenge.lean}, \texttt{formalization.yaml}). All \texttt{26} curated headline theorems pass \texttt{5/5} independent Palomar/paranoid proof kernels with \texttt{0} Mathlib and \texttt{0} \texttt{sorryAx}.}
+\label{tab:lean_tower}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccl@{}}
+\toprule
+\jdheadrow
+\textbf{Module (\texttt{lean/ProofIndexCert/})} & \textbf{Law} & \textbf{Pos.\ Thms} & \textbf{Audited} & \textbf{Key Certified Invariants \& Refuted Bug Witnesses} \\
+\midrule
+\texttt{ThmExprIR.lean} & \texttt{IR}/\texttt{PI1} & 11 & 11 & De~Bruijn $\alpha$-invariance, \texttt{depFamily} free-var iff, closed-term env independence, SplitMix64 hash determinism \\
+\texttt{RewriteHash.lean} & \texttt{PI1} & 37 & 17 & Currying, \texttt{And}/\texttt{Or}/\texttt{Eq}/\texttt{Add} comm., $x \notin \mathrm{FV}(B)$ binder sort soundness, \texttt{BUG1a}/\texttt{BUG1b} refutations \\
+\texttt{SmtRewriteLower.lean} & \texttt{PI2} & 10 & 10 & Guarded \texttt{Nat} sub, \texttt{UInt32} add, \texttt{Nat} div lowering, refutation soundness, \texttt{BUG2a}--\texttt{BUG2c} witnesses (\texttt{0} choice) \\
+\texttt{RepoDAGAlignment.lean} & \texttt{PI3} & 10 & 10 & Strict topological acyclicity, frozen-upstream preservation, compile$\neq$aligned separation, \texttt{BUG3a}/\texttt{BUG3b} (\texttt{0} choice) \\
+\texttt{AntiVacuityGuard.lean} & \texttt{PI4} & 7 & 7 & \texttt{CertifiedVerdict} excludes \texttt{False}, \texttt{BUG4} contradictory-hyp \texttt{UNSAT}, 3-way parity transitivity (\texttt{0} choice) \\
+\texttt{GoldenAndChallenge.lean} & \texttt{All} & 8 & 8 & \texttt{15}-pair golden canonicalization, 3-binder perm, Flocq DAG pass/reject, exact SMT witnesses (\texttt{0} choice) \\
+\midrule
+\textbf{Total Audited Tower} & \textbf{\texttt{PI1}--\texttt{PI4}} & \textbf{83} & \textbf{63} & \textbf{26 \texttt{Challenge.lean} pins} (\texttt{16} zero-axiom, \texttt{6} \texttt{[propext]}, \texttt{1} \texttt{[propext,Quot.sound]}, \texttt{3} std) $\cdot$ \textbf{5/5} kernels $\cdot$ \textbf{10/10} neg \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Formal Soundness Laws (\texttt{PI1}--\texttt{PI4}) \& Refutations}
+
+\paragraph{\texttt{PI1}: Confluent Modulo-Rewrite \& Dependent-Safe Binder Hashing.}
+\texttt{ThmExprIR.lean} defines nameless De~Bruijn~\cite{debruijn1972lambda} theorem expressions \texttt{ThmExpr} and sort tags \texttt{SortTag} (including dependent type families \texttt{depFamily fid arg}), proving $\alpha$-invariance (\texttt{toDeBruijn\_\allowbreak alpha\_\allowbreak invariance\_\allowbreak refl}) and closed-term environment independence (\texttt{wellScoped\_\allowbreak closed\_\allowbreak eval\_\allowbreak indep}). \texttt{RewriteHash.lean} defines \texttt{canSwapBinders tyA tyB := !(tyHasFreeVar tyB 0)} and proves propositional preservation of currying (\texttt{evalProp\_\allowbreak curry\_\allowbreak iff}), commutative operator sorting over \texttt{And}/\texttt{Or}/\texttt{Eq}/\texttt{Add} (\texttt{evalProp\_\allowbreak comm\_\allowbreak ops\_\allowbreak iff}), independent adjacent binder swaps (\texttt{swapBinders\_\allowbreak indep\_\allowbreak equiv}), and end-to-end canonicalization (\texttt{canonicalize\_\allowbreak sound\_\allowbreak prop}). Constructive zero-axiom theorems refute illegal dependent swaps (\texttt{bug1a\_\allowbreak dependent\_\allowbreak binder\_\allowbreak swap\_\allowbreak refuted}) and non-commutative merges on \texttt{Imp}, \texttt{Sub}, and \texttt{Div} (\texttt{bug1b\_\allowbreak noncomm\_\allowbreak imp\_\allowbreak refuted}, \texttt{bug1b\_\allowbreak noncomm\_\allowbreak sub\_\allowbreak refuted}, \texttt{bug1b\_\allowbreak noncomm\_\allowbreak div\_\allowbreak refuted}).
+
+\paragraph{\texttt{PI2}: \texttt{Smtlink~3} Rewrite-Driven Typed SMT-LIB Lowering.}
+Using zero \texttt{Classical.choice}, \texttt{SmtRewriteLower.lean} proves exact lowering preservation under explicit preconditions: $b \le a \implies \mathrm{ofNat}(a -_{\mathbb{N}} b) = \mathrm{ofNat}(a) -_{\mathbb{Z}} \mathrm{ofNat}(b)$ (\texttt{nat\_\allowbreak sub\_\allowbreak lower\_\allowbreak exact}, \texttt{nat\_\allowbreak sub\_\allowbreak add\_\allowbreak cancel\_\allowbreak guarded}), $x + y < 2^{32} \implies \mathrm{addU32}(x,y) = x + y$ (\texttt{uint32\_\allowbreak add\_\allowbreak lower\_\allowbreak exact}), guarded division (\texttt{nat\_\allowbreak div\_\allowbreak mul\_\allowbreak guarded}), and general refutation soundness (\texttt{smtlink\_\allowbreak refutation\_\allowbreak soundness}). Concrete zero-axiom witnesses refute dropped guards at $(0,1)$ (\texttt{bug2a}), $(1, 2^{32}{-}1)$ (\texttt{bug2b}), and $(1,0)$ (\texttt{bug2c}).
+
+\paragraph{\texttt{PI3}: \texttt{FormalWeaver} Frozen-Upstream DAG \& Spec-Hash Alignment.}
+In \texttt{RepoDAGAlignment.lean} (\texttt{0} \texttt{Classical.choice}), every declaration node carries status (\texttt{frozen}/\texttt{pending}), dependency hash pins, source/target canonical \texttt{PI1} hashes, compilation status, and \texttt{sorryCount}. Theorem \texttt{strictTopoOrder\_\allowbreak acyclic} proves that a strict topological rank $\mathrm{rank}(u) < \mathrm{rank}(v)$ rules out all directed cycles, \texttt{frozen\_\allowbreak upstream\_\allowbreak preservation} proves upstream invariance across rewrites, and \texttt{compile\_\allowbreak only\_\allowbreak insufficient\_\allowbreak for\_\allowbreak alignment} separates \texttt{0}-sorry compilation from semantic alignment. Explicit witnesses refute spec weakening $\bot \to (P \land Q)$ and conjunction dropping (\texttt{bug3a}) as well as upstream hash mutation \texttt{101} $\to$ \texttt{202} (\texttt{bug3b}).
+
+\paragraph{\texttt{PI4}: Mandatory \texttt{SAT($H$)} Anti-Vacuity.}
+In \texttt{AntiVacuity\allowbreak Guard.lean} (\texttt{0} \texttt{Classical.choice}), \texttt{CertifiedVerdict H $\varphi$ := Satisfiable H $\land$ NegRefuted H $\varphi$} and \texttt{certified\_\allowbreak verdict\_\allowbreak excludes\_\allowbreak false} guarantee that no certified verdict proves $\bot$, whereas \texttt{bug4\_\allowbreak unguarded\_\allowbreak unsat\_\allowbreak admits\_\allowbreak false} and \texttt{bug4\_\allowbreak contradictory\_\allowbreak hyp\_\allowbreak unsat} constructively exhibit how $5 < x \land x < 3$ triggers vacuous \texttt{UNSAT} without the \texttt{PI4} gate.
+
+\paragraph{Five-Kernel Palomar \& Negative-Control Assurance.}
+All \texttt{26} headline challenges in \texttt{lean/Challenge.lean} are locked by \texttt{formalization.yaml} and \texttt{comparator.json} (\texttt{comparator\_\allowbreak hash} = \texttt{55e55693\allowbreak c73c0387\allowbreak 5a7a3563\allowbreak 0eb37e9a\allowbreak 29376079\allowbreak bb1e8d75\allowbreak 74419a5c\allowbreak 43ddfb09}) and pass \textbf{5/5} independent kernels (\texttt{con-leche}, \texttt{con-ron}, \texttt{lean-kernel-challenge}, \texttt{leanchecker-paranoid}, \texttt{nanoda\_bin}; \texttt{palomar\_\allowbreak ready=true}). Ten negative-control files (\texttt{lean/neg/\allowbreak neg\_01}--\texttt{neg\_10.lean}) attempting to prove \texttt{BUG1a}--\texttt{BUG4} all fail genuine Lean~4.37.0 kernel elaboration (\textbf{10/10}, \texttt{rc=1}).
+
+% ============================================================================
+\section{Three-Way Semantic Fidelity \& Zero-FMA AVX-512 Engine}
+\label{sec:parity}
+% ============================================================================
+
+To guarantee that fast native indexing and symbolic SMT checks match the Lean kernel bit-for-bit, \texttt{ProofIndexCert} enforces a 3-way semantic-fidelity lock across Lean~4.37.0, \texttt{Z3~5.5.0}, and C++20/\texttt{AVX-512} (Fig.~\ref{fig:pipeline}).
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\sffamily\footnotesize]
+  % Stage 1: Lean Golden Emitter
+  \draw[rounded corners=3pt,draw=GRBlue,fill=GRBlueSoft,line width=0.85pt]
+    (0.0,1.45) rectangle (3.70,3.25);
+  \node[align=center,text=GRInk] at (1.85,2.78) {\textbf{1. Pure-\texttt{Init} Lean 4.37.0}\\ {\scriptsize\textbf{\texttt{EmitGoldenVectors.lean}}}};
+  \node[align=center,text=GRSlate] at (1.85,1.92) {83 pos.\ thms $\cdot$ 5/5 kernels\\15 pair cases + 4 DAG nodes\\\texttt{SHA-256 = 18841caa...}};
+
+  % Stage 2: Z3 Symbolic + Anti-Vacuity
+  \draw[rounded corners=3pt,draw=AGVioletInk,fill=AGVioletSoft,line width=0.85pt]
+    (4.30,1.45) rectangle (8.25,3.25);
+  \node[align=center,text=GRInk] at (6.275,2.78) {\textbf{2. Fail-Closed \texttt{Z3 5.5.0}}\\ {\scriptsize\textbf{\texttt{verify\_proofindexcert\_z3.py}}}};
+  \node[align=center,text=GRSlate] at (6.275,1.92) {16/16 checks $\cdot$ 0 \texttt{unknown}\\Mandatory \texttt{SAT(H)} + \texttt{UNSAT}\\All \texttt{BUG1a}--\texttt{BUG4} witnesses};
+
+  % Stage 3: C++20 / AVX-512 Native Engine
+  \draw[rounded corners=3pt,draw=GRGreen,fill=AGGreenSoft,line width=0.85pt]
+    (8.85,1.45) rectangle (12.75,3.25);
+  \node[align=center,text=GRInk] at (10.80,2.78) {\textbf{3. Zero-Dep \texttt{C++20/AVX-512}}\\ {\scriptsize\textbf{\texttt{proofindexcert\_avx512.cpp}}}};
+  \node[align=center,text=GRSlate] at (10.80,1.92) {8-wide \texttt{ZMM} SplitMix64 Merkle\\57.97 M thms/s (478.2 M nodes/s)\\AVX-512 = Scalar = Python};
+
+  % Stage 4: Fail-Closed Red-Team Gate
+  \draw[rounded corners=3pt,draw=AGGoldInk,fill=AGGoldSoft,line width=0.90pt]
+    (13.35,1.45) rectangle (16.95,3.25);
+  \node[align=center,text=GRInk] at (15.15,2.78) {\textbf{4. Fail-Closed Red-Team}\\ {\scriptsize\textbf{Cohort C (\texttt{ATK-01..12})}}};
+  \node[align=center,text=GRSlate] at (15.15,1.92) {12/12 attacks rejected\\Strict schema + SHA-256\\Read-only Channel-1 audit};
+
+  % Connectors between top stages
+  \draw[<->,line width=0.95pt,color=GRBlueDeep] (3.70,2.35) -- (4.30,2.35);
+  \draw[<->,line width=0.95pt,color=AGVioletInk] (8.25,2.35) -- (8.85,2.35);
+  \draw[->,line width=0.95pt,color=GRGreen] (12.75,2.35) -- (13.35,2.35);
+
+  % Golden Parity Bus
+  \draw[rounded corners=2.5pt,draw=GRBlueDeep,fill=GRPill,line width=0.7pt]
+    (0.0,0.34) rectangle (12.75,1.16);
+  \node[align=center,text=GRInk,font=\sffamily\scriptsize] at (6.375,0.75)
+    {\textbf{3-Way Bit-Exact Golden Parity Bus (\texttt{0} Mismatches)}\\ \texttt{15/15} Canonical Pair Cases $\cdot$ \texttt{4/4} Flocq DAG Nodes $\cdot$ \texttt{5} SMT Witnesses $\cdot$ FIPS 180-4 \texttt{SHA-256} Vectors};
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (1.85,1.45) -- (1.85,1.16);
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (6.275,1.45) -- (6.275,1.16);
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (10.80,1.45) -- (10.80,1.16);
+
+  % Attack Strip under Stage 4
+  \draw[rounded corners=2.5pt,draw=AGGoldInk,fill=GRPill,line width=0.7pt]
+    (13.35,0.34) rectangle (16.95,1.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (15.15,0.75)
+    {\texttt{BUG1a}--\texttt{BUG4} + Tamper\\ \textbf{100\% Blocked Fail-Closed}};
+  \draw[->,dashed,line width=0.75pt,color=AGGoldInk] (15.15,1.45) -- (15.15,1.16);
+
+  % Bottom Epistemic Wall Bar
+  \draw[rounded corners=2pt,draw=GRBorder,fill=GRBlueSoft,line width=0.55pt]
+    (0.0,-0.34) rectangle (16.95,0.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (8.475,-0.09)
+    {\textbf{Epistemic Walls:} Strictly \texttt{0~B} GPU (\texttt{CUDA\_VISIBLE\_DEVICES=-1}) \textperiodcentered\ Sequential \texttt{concurrency=1} \textperiodcentered\ \texttt{-ffp-contract=off} \textperiodcentered\ \texttt{0} Sibling Writes};
+\end{tikzpicture}}
+\caption{Three-way semantic-fidelity lock and 12-attack fail-closed red-team pipeline of \texttt{ProofIndexCert v1.0.0}. Lean~4.37.0 (\texttt{EmitGoldenVectors.lean}) emits canonical pair hashes, DAG Merkle digests, SMT witnesses, and \texttt{SHA-256} test vectors cross-verified bit-for-bit against independent \texttt{Z3~5.5.0} symbolic checks and both \texttt{AVX-512F} and scalar paths of the zero-dependency C++20 native kernel.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{Cryptographic Golden Vector Lock (\texttt{0} Mismatches).}
+Executing \texttt{EmitGoldenVectors.lean} deterministically emits \texttt{artifacts/\allowbreak golden\_\allowbreak vectors.json} (\texttt{SHA-256 = 18841caa\allowbreak 1c9da58b\allowbreak 6a6892d6\allowbreak 273d3d1f\allowbreak 5fa90edf\allowbreak 9ea47df9\allowbreak a5feae7c\allowbreak 52c095a8}) containing \texttt{15} canonical pair equivalence/separation cases, \texttt{4} FormalWeaver DAG node hashes, \texttt{5} exact SMT lowering witnesses, and FIPS~180-4 \texttt{SHA-256} reference vectors. Running \texttt{proofindexcert verify-golden --require-native} verifies \textbf{15/15} pairs and \textbf{4/4} DAG nodes bit-for-bit across Lean~4.37.0, Python, and both \texttt{AVX-512F} and scalar C++20 paths with \textbf{0} mismatches.
+
+\paragraph{Independent \texttt{Z3~5.5.0} Verifier (\texttt{16/16}).}
+Script \texttt{proofs/symbolic/\allowbreak verify\_\allowbreak proofindexcert\_\allowbreak z3.py} enforces \texttt{PI4} mechanically: every positive law runs two independent solver queries---first checking \texttt{SAT($H$)} for a concrete inhabitation model and only then checking \texttt{UNSAT($H \land \neg\varphi$)}---while every \texttt{BUG1a}--\texttt{BUG4} check produces a concrete \texttt{SAT} counterexample (or verifies \texttt{UNSAT} catch for \texttt{BUG4}). All \textbf{16/16} checks pass with \textbf{0} \texttt{z3.unknown} accepts.
+
+\paragraph{Zero-Dependency C++20/\texttt{AVX-512F} Engine.}
+The native library (\texttt{csrc/\allowbreak proofindexcert\_\allowbreak avx512.cpp}, \texttt{1,127} lines, \texttt{88} \texttt{\_mm512\_*} intrinsic sites, \texttt{-ffp-contract=off}) implements level-ordered bottom-up Merkle AST hashing with exact \texttt{UInt64} SplitMix64~\cite{steele2014splitmix} mixing constants matching \texttt{ProofIndexCert.IR} (\texttt{0x9e3779b9\allowbreak 7f4a7c15}, \texttt{0xbf58476d\allowbreak 1ce4e5b9}, \texttt{0x94d049bb\allowbreak 133111eb}, unary pad \texttt{0x6a09e667\allowbreak f3bcc908}). Eight 64-bit Merkle nodes execute per \texttt{ZMM} vector using \texttt{\_mm512\_i32gather\_epi64} child lookups across level boundaries and 32-bit partial-product 64-bit multiplications (\texttt{\_mm512\_mul\_epu32}), alongside vectorized duplicate-cluster bucketing, Kahn topological rank + frozen-upstream Merkle DAG verification, and FIPS~180-4 \texttt{SHA-256}, with runtime CPUID dispatch and a bit-identical portable C++20 scalar fallback.
+
+% ============================================================================
+\section{Sealed Cohorts A, B \& C Verification Results (\texttt{0~B} GPU)}
+\label{sec:bench}
+% ============================================================================
+
+All experiments run strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{0~B} GPU) via \texttt{bench/\allowbreak run\_\allowbreak all\_\allowbreak cohorts.py} and are archived in \texttt{artifacts/\allowbreak phase1\_\allowbreak report.json}.
+
+\subsection{Cohort~A: \texttt{24/24} Structured Indexing, \texttt{Smtlink~3} \& Flocq Suites}
+
+Across \texttt{24} structured test suites (\texttt{A01}--\texttt{A24}), \texttt{ProofIndexCert} passes \textbf{24/24} gates:
+\begin{itemize}
+  \item \textbf{\texttt{PI1} Recall \& Precision (\texttt{A01}--\texttt{A12}):} Recovers \textbf{7} syntactic misses (\texttt{A01}--\texttt{A07}: currying, 3-premise permutation, 2- and 3-binder independent swaps, same-sort tie-break, commutative \texttt{And}/\texttt{Or}/\texttt{Eq}/\texttt{Add}, and combined transforms) plus De~Bruijn $\alpha$-renaming (\texttt{A08}), while blocking all \texttt{4} negative cases (\texttt{A09}--\texttt{A12}: dependent swap \texttt{BUG1a}, non-commutative \texttt{Imp}/\texttt{Sub}/\texttt{Div} \texttt{BUG1b}) with \textbf{0} false-positive merges.
+  \item \textbf{\texttt{PI2} \texttt{Smtlink~3} Guards (\texttt{A13}--\texttt{A18}):} Certifies guarded \texttt{Nat} sub, \texttt{UInt32} add, and \texttt{Nat} div (\texttt{A13}--\texttt{A15}), while rejecting unguarded \texttt{BUG2a}--\texttt{BUG2c} (\texttt{A16}--\texttt{A18}) with explicit counterexamples (\texttt{\{a:0, b:1\}}, \texttt{\{x:4294967295, y:1\}}, \texttt{\{a:0, b:0\}}).
+  \item \textbf{\texttt{PI3} Flocq-Style DAG Alignment (\texttt{A19}--\texttt{A24}):} Certifies a 6-lemma aligned Flocq~\cite{boldo2011flocq} DAG and frozen rewrite DAG (\texttt{A19}--\texttt{A20}), while rejecting spec weakening (\texttt{A21}), upstream drift (\texttt{A22}), cyclic DAGs (\texttt{A23}), and compile-without-alignment cheats (\texttt{A24}).
+\end{itemize}
+
+\subsection{Cohort~B: Zen~5 \texttt{AVX-512F} \texttt{200k} Benchmarks \& Channel-1 Audit}
+
+Table~\ref{tab:zen5} summarizes quiescent Ryzen~7 9800X3D (Zen~5 \texttt{AVX-512F}) timings across \texttt{200,000} theorems (\texttt{1,649,948} Merkle nodes across \texttt{4} interior levels) and a \texttt{2,048}-node / \texttt{6,105}-edge FormalWeaver DAG, with paired cluster-bootstrap 95\% confidence intervals ($n_{\text{boot}}{=}5{,}000$) and \textbf{0} hash, bucket, or DAG digest mismatches across all three backends.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{Cohort~B Quiescent Zen~5 \texttt{AVX-512F} Microbenchmarks (\texttt{artifacts/phase1\_report.json}, \texttt{0~B} GPU, $n_{\text{boot}}{=}5{,}000$ paired bootstrap 95\% CIs). All three implementations (\texttt{AVX-512F}, C++20 scalar, Python reference) agree bit-for-bit (\texttt{0} hash/bucket/DAG mismatches).}
+\label{tab:zen5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\jdheadrow
+\textbf{Workload} & \textbf{AVX-512F (ms)} & \textbf{Scalar (ms)} & \textbf{Python (ms)} & \textbf{vs.\ Python} & \textbf{vs.\ Scalar (95\% CI)} & \textbf{Verified Throughput / Scale} \\
+\midrule
+\texttt{200k} Batch Merkle Hash & \textbf{3.450} & 6.535 & 3,832.815 & \textbf{1,110.93$\times$} & \textbf{1.894$\times$} \texttt{[1.580, 2.241]} & \textbf{57.97~M thms/s} $\cdot$ \textbf{478.23~M nodes/s} \\
+\texttt{200k} Dedup Bucketing & \textbf{3.714} & 3.867 & 491.863 & \textbf{132.44$\times$} & 1.041$\times$ \texttt{[0.864, 1.194]} & \texttt{152,332} unique $\cdot$ \texttt{39,472} clusters (\texttt{47,668} dup) \\
+\texttt{2,048}-Node Repo DAG & \textbf{5.848} & 6.331 & 38.626 & \textbf{6.60$\times$} & \textbf{1.083$\times$} \texttt{[1.021, 1.335]} & \texttt{6,105} edges $\cdot$ digest \texttt{343db20c1efe287f} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Strictly Read-Only Channel-1 Ecosystem Audit (\texttt{0} Writes).}
+Without mutating any external file (\texttt{zero\_sibling\_writes = true}), \texttt{proofindexcert audit-channel1} audited three live formal corpora:
+\begin{itemize}
+  \item \textbf{\texttt{12} Constellation Lean~4.37.0 Repositories} (\texttt{SphereLUT}, \texttt{bpfcert}, \texttt{chopcert}, \texttt{simdcert}, \texttt{vistacert}, \texttt{eqabscert}, \texttt{probcert}, \texttt{costcert}, \texttt{sqlcert}, \texttt{tokencert}, \texttt{einsumcert}, \texttt{weakmemcert}, alongside sibling architecture~\cite{endres2026dred}): \texttt{97} Lean files, \textbf{1,160} parsed theorems (\texttt{0} \texttt{sorry}s, \texttt{12/12} acyclic module DAGs), \texttt{1,126} canonical-unique hashes, and \textbf{27} cross-repo duplicate clusters (including \texttt{3} newly canonicalized equivalences in \texttt{probcert-frontier}).
+  \item \textbf{Bounded Non-Recursive \texttt{mathlib4} Sample} (depth $\le 2$ across \texttt{26} top-level domains): \texttt{72} files, \textbf{1,892} parsed theorems, \texttt{1,836} canonical-unique hashes, and \textbf{44} canonical duplicate clusters (\texttt{0} writes).
+  \item \textbf{\texttt{4} Local Hippo SQLite Shelves} (\texttt{formal-bridges-rag}, \texttt{math-canon-rag}, \texttt{ai-papers-rag}, \texttt{research}; opened strictly via \texttt{?mode=ro\&immutable=1}): \texttt{92,253} total chunks with \texttt{unchanged\_\allowbreak mtime\_\allowbreak and\_\allowbreak size = true}.
+\end{itemize}
+
+\subsection{Cohort~C: \texttt{12/12} Fail-Closed Adversarial Red-Team Matrix}
+
+Table~\ref{tab:redteam} records Cohort~C (\texttt{ATK-01}--\texttt{ATK-12}): all \textbf{12/12} adversarial exploits targeting binder capture, non-commutative merges, unguarded arithmetic lowering, spec-weakening cheats, cyclic/drifted DAGs, vacuous \texttt{UNSAT}, solver timeouts, unknown schema keys, and tampered \texttt{SHA-256} manifests are rejected fail-closed.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\caption{Cohort~C Adversarial Red-Team Matrix (\texttt{12/12} Attacks Blocked Fail-Closed, \texttt{artifacts/phase1\_report.json}).}
+\label{tab:redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\jdheadrow
+\textbf{ID} & \textbf{Adversarial Exploit Vector} & \textbf{Enforcing Exception / Gate} & \textbf{Outcome} \\
+\midrule
+\texttt{ATK-01} & Illegal dependent-binder swap $(n:\mathbb{N})\to(v:\mathrm{Vec}\,n)$ (\texttt{BUG1a}) & \texttt{DependentSwapError} (\texttt{PI1}) & \textbf{Blocked} \\
+\texttt{ATK-02} & Non-commutative implication merge $(P \to Q) \equiv (Q \to P)$ (\texttt{BUG1b}) & \texttt{NonCommutativeMergeError} (\texttt{PI1}) & \textbf{Blocked} \\
+\texttt{ATK-03} & Out-of-scope De~Bruijn variable capture in open expression & \texttt{ScopeCaptureError} (\texttt{IR}) & \textbf{Blocked} \\
+\texttt{ATK-04} & Dropped \texttt{Nat} saturating-subtraction guard ($a{=}0, b{=}1$, \texttt{BUG2a}) & \texttt{SmtGuardViolationError} (\texttt{PI2}) & \textbf{Blocked} \\
+\texttt{ATK-05} & Dropped \texttt{UInt32} wraparound guard ($x{=}2^{32}{-}1, y{=}1$, \texttt{BUG2b}) & \texttt{SmtGuardViolationError} (\texttt{PI2}) & \textbf{Blocked} \\
+\texttt{ATK-06} & Dropped division-by-zero guard ($a{=}0, b{=}0$, \texttt{BUG2c}) & \texttt{SmtGuardViolationError} (\texttt{PI2}) & \textbf{Blocked} \\
+\texttt{ATK-07} & Agentic spec-weakening $\bot \to (P \land Q)$ on \texttt{Flocq.sterbenz\_exact} (\texttt{BUG3a}) & \texttt{SpecAlignmentError} (\texttt{PI3}) & \textbf{Blocked} \\
+\texttt{ATK-08} & Conjunction-dropping weakening $P \land Q \to P$ (\texttt{BUG3a}) & \texttt{SpecAlignmentError} (\texttt{PI3}) & \textbf{Blocked} \\
+\texttt{ATK-09} & Unfrozen upstream definition mutation (\texttt{Flocq.F2R\_0} drift, \texttt{BUG3b}) & \texttt{SpecAlignmentError} (\texttt{PI3}) & \textbf{Blocked} \\
+\texttt{ATK-10} & Cyclic 6-node formal repository dependency graph & \texttt{SpecAlignmentError} (\texttt{PI3}) & \textbf{Blocked} \\
+\texttt{ATK-11} & Contradictory SMT hypotheses yielding vacuous \texttt{UNSAT} (\texttt{BUG4}) & \texttt{VacuousProofError} (\texttt{PI4}) & \textbf{Blocked} \\
+\texttt{ATK-12} & \texttt{Z3} timeout/\texttt{unknown}, unknown schema key \& tampered \texttt{SHA-256} & \texttt{SolverUnknownError} / Integrity Gate & \textbf{Blocked} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{jdcallout}{Scope Boundaries \& Honest Limitations}
+\begin{enumerate}[itemsep=0.2pt,topsep=0.2pt,parsep=0pt]
+  \item \textbf{Canonical Rewrite Fragment (\texttt{PI1}):} Lean~4.37.0 soundness covers currying, $x \notin \mathrm{FV}(B)$ binder swaps, De~Bruijn $\alpha$-equiv., and \texttt{And}/\texttt{Or}/\texttt{Eq}/\texttt{Add} comm.\ over \texttt{ThmExpr}; ACI and higher-order unification are outside v1.0.0.
+  \item \textbf{64-Bit Merkle Hash vs.\ Structural Equality (\texttt{PI1}/\texttt{PI3}):} \texttt{AVX-512F} uses deterministic 64-bit SplitMix64 digests for $O(1)$ candidate indexing; collision-critical gates should follow hits with canonical AST comparison (\texttt{canonicalize e1 = canonicalize e2}).
+  \item \textbf{Memory-Bound Dedup Regime (Cohort~B):} While \texttt{200k} Merkle hashing gains \textbf{1.894$\times$} from \texttt{AVX-512F} over scalar, \texttt{200k} hash-table dedup (\texttt{1.041$\times$}, CI95 \texttt{[0.864, 1.194]}) is dominated by random bucket memory traffic.
+  \item \textbf{Bounded Channel-1 Scope:} The \texttt{mathlib4} audit samples \texttt{72} files (\texttt{1,892} thms) at depth $\le 2$ (read-only, no Lean elaboration).
+\end{enumerate}
+\end{jdcallout}
+
+\newpage
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{Strictly CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES=-1}, \texttt{0~B} GPU, Ollama \texttt{size\_vram=0}); Ryzen~7 9800X3D Zen~5 (\texttt{AVX-512F}); sequential \texttt{concurrency=1} verification.}
+  \jdreportrow{Lean~4.37.0 Tower}{\texttt{83} Pure-\texttt{Init} positive theorems across \texttt{10} files (\texttt{63} public in \texttt{VerifyAxioms.lean}, \texttt{26} \texttt{\#guard\_msgs} in \texttt{Challenge.lean}; \texttt{0} Mathlib, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{grind}); \texttt{5/5} kernels (\texttt{palomar\_ready=true}); \texttt{10/10} neg (\texttt{rc=1}).}
+  \jdreportrow{3-Way Parity \& SMT}{\texttt{100\%} parity (\texttt{15/15} pairs + \texttt{4/4} DAG nodes, \texttt{0} mismatches, \texttt{SHA-256} locked); \texttt{16/16} \texttt{Z3~5.5.0} checks (\texttt{0} \texttt{z3.unknown}); \texttt{14/14} \texttt{pytest}, \texttt{0} \texttt{ruff}/\texttt{ty}.}
+  \jdreportrow{Benchmarks \& Security}{\texttt{24/24} Cohort~A (\texttt{7} misses recovered, \texttt{0} FP); \texttt{57.97~M thms/s} (\texttt{3.45~ms}, \texttt{1,111$\times$}) \texttt{200k} hash; \texttt{3.714~ms} (\texttt{132.4$\times$}) dedup; \texttt{5.848~ms} (\texttt{6.6$\times$}) DAG; \texttt{12/12} red-team blocked.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility}{{\raggedright All Pure-\texttt{Init} Lean~4.37.0 proofs, golden vectors, \texttt{Z3~5.5.0} symbolic checks, zero-FMA C++20/\texttt{AVX-512} builds, Cohort~A/B/C benchmarks, and \texttt{12/12} red-team gates reproduce strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{concurrency=1}) via: \texttt{sha256sum -c SHA256SUMS.txt}; \texttt{lake -d lean build}; \texttt{(cd lean \&\& lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)}; \texttt{(cd lean \&\& lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)}; \texttt{uv sync --extra dev}; \texttt{uv run --no-sync python proofs/symbolic/\allowbreak verify\_\allowbreak proofindexcert\_\allowbreak z3.py}; \texttt{uv run --no-sync proofindexcert verify-golden --require-native}; \texttt{uv run --no-sync pytest -v}; \texttt{uv run --no-sync ruff check}; and \texttt{uv run --no-sync ty check}.\par}}
+
+\natavail{Code, proof, and data availability}{Source code, Pure-\texttt{Init} Lean~4.37.0 proofs, 5-kernel Palomar comparator metadata, cryptographic golden vectors, and sealed benchmark artifacts are archived at \url{https://github.com/inSeas0n/proofindexcert-frontier}. Code (\texttt{src/}, \texttt{csrc/}, \texttt{bench/}, \texttt{tests/}, \texttt{proofs/}) is licensed under MIT (\texttt{LICENSE}); formal Lean~4.37.0 proofs, golden vectors, and sealed audit artifacts under CC0-1.0 (\texttt{LICENSE-DATA-CC0}); and this technical report and vector figures (\texttt{paper/}) under CC-BY-4.0 (\texttt{LICENSE-DOCS-CC-BY-4.0}).}
+
+\natavail{AI assistance and affiliation disclaimer}{Author Jordan~D.\ Endres used Gemini~4 Neon~xHigh for drafting, refactoring, and verification automation; all \texttt{83} Lean~4.37.0 positive theorems, \texttt{5/5} independent kernel audits, \texttt{10/10} failing negative controls, \texttt{16/16} \texttt{Z3~5.5.0} symbolic checks, C++20/\texttt{AVX-512} kernels, 3-way golden checks, and sealed benchmark artifacts were independently machine-checked. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\balance
+\end{document}

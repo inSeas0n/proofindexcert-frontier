@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 410" width="1100" height="410" role="img" aria-label="ProofIndexCert v1.0.0 four-law architecture, Zen 5 200k-theorem hashing and dedup speedups, and FormalWeaver DAG and Channel-1 audit" style="font-variant-numeric:tabular-nums">
+  <defs>
+    <linearGradient id="f1-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="410" fill="#FFFFFF"/>
+
+  <!-- ================= PANEL A ================= -->
+  <rect x="8" y="8" width="358" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <rect x="8" y="8" width="358" height="3.5" rx="2" fill="url(#f1-top)"/>
+  <text x="20" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">a</text>
+  <text x="38" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">4-Law Soundness Tower &amp; 3-Way Parity</text>
+
+  <rect x="22" y="48" width="330" height="34" rx="7" fill="#E8F0FE" stroke="#B4D0FA" stroke-width="1"/>
+  <text x="187" y="70" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#1557C9">ThmExprIR · De Bruijn + SplitMix64 Merkle AST</text>
+
+  <!-- Law PI1 -->
+  <rect x="22" y="94" width="330" height="52" rx="7" fill="#FFFFFF" stroke="#B4D0FA" stroke-width="1.1"/>
+  <rect x="22" y="94" width="5" height="52" rx="2" fill="#1A73E8"/>
+  <text x="36" y="114" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#1557C9">PI1 · Modulo-Rewrite &amp; Binder Hash</text>
+  <text x="36" y="134" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#465366">Curry · x ∉ FV(B) swap · Comm · BUG1a/1b</text>
+
+  <!-- Law PI2 -->
+  <rect x="22" y="154" width="330" height="52" rx="7" fill="#FFFFFF" stroke="#D5C8FF" stroke-width="1.1"/>
+  <rect x="22" y="154" width="5" height="52" rx="2" fill="#7C3AED"/>
+  <text x="36" y="174" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#6D28D9">PI2 · Smtlink-3 Typed Lowering</text>
+  <text x="36" y="194" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#465366">Nat trunc · U32 wrap · div≠0 · BUG2a–2c</text>
+
+  <!-- Law PI3 -->
+  <rect x="22" y="214" width="330" height="52" rx="7" fill="#FFFFFF" stroke="#F8D69B" stroke-width="1.1"/>
+  <rect x="22" y="214" width="5" height="52" rx="2" fill="#D97706"/>
+  <text x="36" y="234" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#B45309">PI3 · FormalWeaver Repo DAG</text>
+  <text x="36" y="254" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#465366">Topo rank · Frozen upstream · BUG3a/3b</text>
+
+  <!-- Law PI4 -->
+  <rect x="22" y="274" width="330" height="52" rx="7" fill="#FFFFFF" stroke="#A7E8C9" stroke-width="1.1"/>
+  <rect x="22" y="274" width="5" height="52" rx="2" fill="#0D9458"/>
+  <text x="36" y="294" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#0A7740">PI4 · Mandatory SAT(H) Anti-Vacuity</text>
+  <text x="36" y="314" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#465366">Inhabitation before UNSAT · BUG4</text>
+
+  <!-- Convergence footer -->
+  <rect x="22" y="338" width="330" height="52" rx="8" fill="#18202C"/>
+  <text x="187" y="360" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#57E8A8">100% 3-Way Parity · 0 Mismatches</text>
+  <text x="187" y="379" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#C7D2E2">Lean 4.37.0 (5/5 Kernels) ↔ Z3 ↔ AVX-512</text>
+
+  <!-- ================= PANEL B ================= -->
+  <rect x="378" y="8" width="352" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <text x="390" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">b</text>
+  <text x="408" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">Zen 5 200k-Theorem Hash &amp; Dedup</text>
+
+  <!-- Sub-card B1: 200k Batch Merkle Hash (0..60 M/s) -->
+  <rect x="392" y="48" width="324" height="178" rx="8" fill="#FFFFFF" stroke="#A7E8C9" stroke-width="1"/>
+  <text x="404" y="68" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#0A7740">Batch Merkle Hash (1,649,948 Nodes · 0..60 M/s)</text>
+
+  <text x="404" y="92" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">C++20 AVX-512F</text>
+  <text x="704" y="92" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#0A7740">57.97 M/s (3.45 ms · 1,111×)</text>
+  <rect x="404" y="99" width="300" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="404" y="99" width="290" height="12" rx="4" fill="#01AD57"/>
+
+  <text x="404" y="131" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">C++20 Scalar</text>
+  <text x="704" y="131" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#6D28D9">30.60 M/s (6.54 ms · 586.5×)</text>
+  <rect x="404" y="138" width="300" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="404" y="138" width="153" height="12" rx="4" fill="#7C3AED"/>
+
+  <text x="404" y="170" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">Python Ref</text>
+  <text x="704" y="170" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#505D70">0.05 M/s (3,832.8 ms · 1.0×)</text>
+  <rect x="404" y="177" width="300" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="404" y="177" width="5" height="12" rx="2.5" fill="#9AA6B8"/>
+
+  <text x="554" y="213" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#0A7740">478.23 M nodes/s · 1.894× Scalar (CI95 [1.58, 2.24])</text>
+
+  <!-- Sub-card B2: 200k Dedup Bucketing (0..140x) -->
+  <rect x="392" y="238" width="324" height="152" rx="8" fill="#FFFFFF" stroke="#D3E2FA" stroke-width="1"/>
+  <text x="404" y="258" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#1557C9">200k Dedup (152,332 Unique · 0..140× vs Py)</text>
+
+  <text x="404" y="282" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">C++20 AVX-512F</text>
+  <text x="704" y="282" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#1557C9">132.44× (3.714 ms)</text>
+  <rect x="404" y="289" width="300" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="404" y="289" width="284" height="12" rx="4" fill="#1A73E8"/>
+
+  <text x="404" y="321" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">C++20 Scalar</text>
+  <text x="704" y="321" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#6D28D9">127.20× (3.867 ms)</text>
+  <rect x="404" y="328" width="300" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="404" y="328" width="273" height="12" rx="4" fill="#7C3AED"/>
+
+  <text x="404" y="360" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">Python Ref</text>
+  <text x="704" y="360" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#505D70">1.00× (491.86 ms · 39,472 cl.)</text>
+  <rect x="404" y="367" width="300" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="404" y="367" width="5" height="12" rx="2.5" fill="#9AA6B8"/>
+
+  <!-- ================= PANEL C ================= -->
+  <rect x="742" y="8" width="350" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <text x="754" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">c</text>
+  <text x="772" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">Repo DAG &amp; Read-Only Channel-1</text>
+
+  <!-- Sub-card C1: 2,048-Node FormalWeaver DAG (0..7x) -->
+  <rect x="756" y="48" width="322" height="162" rx="8" fill="#FFFFFF" stroke="#D5C8FF" stroke-width="1"/>
+  <text x="768" y="68" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#6D28D9">FormalWeaver DAG (2,048 Nodes · 6,105 Edges)</text>
+
+  <text x="768" y="94" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">C++20 AVX-512F</text>
+  <text x="1066" y="94" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#0A7740">6.60× (5.848 ms · 1.08× Sc)</text>
+  <rect x="768" y="101" width="298" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="768" y="101" width="281" height="12" rx="4" fill="#01AD57"/>
+
+  <text x="768" y="136" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">C++20 Scalar</text>
+  <text x="1066" y="136" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#6D28D9">6.10× (6.331 ms · 0 drift)</text>
+  <rect x="768" y="143" width="298" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="768" y="143" width="260" height="12" rx="4" fill="#7C3AED"/>
+
+  <text x="768" y="178" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">Python Ref</text>
+  <text x="1066" y="178" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#505D70">1.00× (38.626 ms)</text>
+  <rect x="768" y="185" width="298" height="12" rx="4" fill="#EEF3FA"/>
+  <rect x="768" y="185" width="43" height="12" rx="4" fill="#9AA6B8"/>
+
+  <!-- Sub-card C2: Channel-1 Read-Only Audit -->
+  <rect x="756" y="222" width="322" height="168" rx="8" fill="#FFFFFF" stroke="#D3E2FA" stroke-width="1"/>
+  <text x="768" y="243" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#1557C9">Channel-1 Read-Only Ecosystem Audit (0 Writes)</text>
+
+  <rect x="768" y="254" width="298" height="28" rx="5" fill="#F4F8FF" stroke="#D3E2FA" stroke-width="0.8"/>
+  <text x="778" y="272" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">12 Constellation Repos</text>
+  <text x="1056" y="272" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#1557C9">97 files · 1,160 thms · 27 cl.</text>
+
+  <rect x="768" y="288" width="298" height="28" rx="5" fill="#F4F8FF" stroke="#D3E2FA" stroke-width="0.8"/>
+  <text x="778" y="306" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">Bounded mathlib4 (26)</text>
+  <text x="1056" y="306" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#1557C9">72 files · 1,892 thms · 44 cl.</text>
+
+  <rect x="768" y="322" width="298" height="28" rx="5" fill="#F4F8FF" stroke="#D3E2FA" stroke-width="0.8"/>
+  <text x="778" y="340" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#18202C">4 Hippo Shelves</text>
+  <text x="1056" y="340" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#1557C9">92,253 chunks (immutable=1)</text>
+
+  <rect x="768" y="356" width="298" height="24" rx="5" fill="#E6F8EF" stroke="#A7E8C9" stroke-width="0.9"/>
+  <text x="917" y="372" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="800" fill="#0A7740">Cohort A: 24/24 (0 FP) · Red-Team: 12/12 Blocked</text>
+</svg>

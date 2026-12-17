@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:
@@ -13,6 +14,10 @@ jobs:
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS.txt
+        run: |
+          sha256sum -c SHA256SUMS.txt
 
       - name: Install elan & Lean 4.37.0
         run: |
@@ -51,3 +56,21 @@ jobs:
           uv run --no-sync python -m pytest -v
           uv run --no-sync ruff check .
           uv run --no-sync ty check
+
+  verify-paper-pdf:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tectonic
+        uses: taiki-e/install-action@v2
+        with:
+          tool: tectonic
+
+      - name: Compile CC-BY-4.0 technical report
+        run: |
+          tectonic -X compile paper/main.tex
+          test -s paper/main.pdf

@@ -10,6 +10,11 @@
 *.md text eol=lf
 *.txt text eol=lf
 *.cff text eol=lf
+*.svg text eol=lf
+*.tex text eol=lf
+*.sty text eol=lf
+*.bib text eol=lf
+*.pdf binary
 *.dll binary
 *.so binary
 *.dylib binary

@@ -1,0 +1,15 @@
+# ProofIndexCert (`inSeas0n/proofindexcert-frontier`, v1.0.0)
+> Proof-Carrying Modulo-Rewrite Theorem Equivalence Hashing (`PI1`), `Smtlink 3` Typed SMT-LIB Lowering (`PI2`), `FormalWeaver` Repo DAG Alignment (`PI3`), and Mandatory `SAT(H)` Anti-Vacuity (`PI4`) with 3-way bit-exact parity across Pure-`Init` Lean `4.37.0`, Z3 `5.5.0`, and `C++20/AVX-512` (`0 B` GPU). Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com); not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+## Core Entrypoints
+- [README.md](README.md): Overview, `PI1`–`PI4` laws, `BUG1a`–`BUG4` refutations, benchmarks, quickstart, hybrid licenses (`MIT` / `CC0-1.0` / `CC-BY-4.0`).
+- [src/proofindexcert/cli.py](src/proofindexcert/cli.py) & [src/proofindexcert/shim.py](src/proofindexcert/shim.py): Fail-closed API and `proofindexcert` CLI (`hash|dedup|verify-dag|verify-golden|audit-channel1`).
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean), [lean/EmitGoldenVectors.lean](lean/EmitGoldenVectors.lean) & [lean/Challenge.lean](lean/Challenge.lean): Pure-`Init` Lean `4.37.0` (`83` pos. thms / `10` files; `63` public / `6` modules; `26` `#guard_msgs`; `0` Mathlib/`sorryAx`/`native_decide`/`grind`; `5/5` kernels; `10/10` neg).
+- [csrc/proofindexcert_avx512.cpp](csrc/proofindexcert_avx512.cpp) & [proofs/symbolic/verify_proofindexcert_z3.py](proofs/symbolic/verify_proofindexcert_z3.py): Zero-FMA `C++20/AVX-512` Merkle engine (`57.97 M` thms/s, `478.23 M` nodes/s, `3.45 ms`, `1,110.93x` vs Py, `1.894x` vs Scalar, `0` drift) & `16/16` Z3 checks.
+- [artifacts/phase1_report.json](artifacts/phase1_report.json) & [paper/main.tex](paper/main.tex): Sealed metrics (`15/15` pairs + `4/4` DAG, `24/24` Cohort A, `200k` dedup `3.714 ms`, `2,048`-node DAG `5.848 ms`, read-only `12` repos + `72` mathlib4 + `4` Hippo, `12/12` red-team) & CC-BY-4.0 report.
+
+## Reproducible Verification (`0 B` GPU, `concurrency = 1`)
+- `sha256sum -c SHA256SUMS.txt`
+- `lake -d lean build && (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)`
+- `uv sync --extra dev && uv run --no-sync python proofs/symbolic/verify_proofindexcert_z3.py`
+- `uv run --no-sync proofindexcert verify-golden --require-native && uv run --no-sync pytest -v && uv run --no-sync ruff check && uv run --no-sync ty check`

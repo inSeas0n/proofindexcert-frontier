@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 904" width="900" height="904" role="img" aria-labelledby="pic-bench-l-t pic-bench-l-d" style="font-variant-numeric:tabular-nums">
+  <title id="pic-bench-l-t">ProofIndexCert v1.0.0 Sealed Zen 5 AVX-512F and Channel-1 Benchmarks</title>
+  <desc id="pic-bench-l-d">Panel A shows 200,000-theorem batch Merkle hashing on Zen 5 AVX-512F at 57.97 M theorems/s (3.45 ms, 1,110.93x vs Python, 1.894x vs scalar) over 1,649,948 Merkle nodes with 0 mismatches. Panel B shows 200k duplicate bucketing at 3.714 ms (132.44x vs Python) across 152,332 unique theorems and 39,472 clusters. Panel C shows 2,048-node 6,105-edge FormalWeaver DAG verification at 5.848 ms (6.60x vs Python, 1.083x vs scalar). Bottom cards summarize 24/24 Cohort A suites, 12/12 red-team attacks blocked, and strictly read-only Channel-1 audits.</desc>
+  <defs>
+    <linearGradient id="pic-bl-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+    <clipPath id="pic-bl-clip">
+      <rect x="8" y="8" width="884" height="888" rx="20"/>
+    </clipPath>
+    <radialGradient id="pic-bl-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.09"/>
+      <stop offset="65%" stop-color="#4285F4" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="884" height="888" rx="20" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="1.2"/>
+  <g clip-path="url(#pic-bl-clip)">
+    <rect x="8" y="8" width="884" height="888" fill="url(#pic-bl-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#pic-bl-crown)"/>
+  </g>
+  <g transform="translate(40,40)">
+    <path d="M 0 -7.5 A 7.5 7.5 0 0 1 7.5 0" fill="none" stroke="#4285F4" stroke-width="3.1"/>
+    <path d="M 7.5 0 A 7.5 7.5 0 0 1 0 7.5" fill="none" stroke="#EA4335" stroke-width="3.1"/>
+    <path d="M 0 7.5 A 7.5 7.5 0 0 1 -7.5 0" fill="none" stroke="#FBBC04" stroke-width="3.1"/>
+    <path d="M -7.5 0 A 7.5 7.5 0 0 1 0 -7.5" fill="none" stroke="#34A853" stroke-width="3.1"/>
+    <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/>
+  </g>
+  <text x="58" y="45" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="0.4" fill="#1557C9">PROOFINDEXCERT v1.0.0 · ZEN 5 AVX-512F &amp; CHANNEL-1 BENCHMARKS (0 B GPU)</text>
+  <text x="32" y="80" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="23" font-weight="800" fill="#181A1D">200k-Theorem Merkle Hashing, Dedup &amp; Repo DAG</text>
+  <text x="868" y="78" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#3B4048">Zen 5 · 0 Hash Mismatches</text>
+
+  <!-- Panel A: 200k-Theorem Batch Merkle Hash -->
+  <rect x="28" y="102" width="844" height="232" rx="16" fill="#F8F9FA" stroke="#9CE3C8" stroke-width="1.2"/>
+  <text x="46" y="132" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="17" font-weight="800" fill="#0A7740">Panel A · 200k-Theorem Batch Merkle Hash (1,649,948 Nodes · 0 Drift)</text>
+  <text x="854" y="132" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#4A5260">Linear: 0 to 60 M thms/s</text>
+  <line x1="46" y1="144" x2="854" y2="144" stroke="#DCE2EC" stroke-width="1"/>
+
+  <text x="46" y="178" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">C++20 AVX-512F (Zen 5)</text>
+  <rect x="268" y="162" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="162" width="251" height="22" rx="6" fill="#34A853"/>
+  <text x="854" y="178" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#0A7740">57.97 M/s · 3.45 ms · 1,111×</text>
+
+  <text x="46" y="216" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">C++20 Scalar Reference</text>
+  <rect x="268" y="200" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="200" width="133" height="22" rx="6" fill="#7C4DFF"/>
+  <text x="854" y="216" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#4D48D6">30.60 M/s · 6.54 ms · 586.5×</text>
+
+  <text x="46" y="254" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">Python Bit-Exact Ref</text>
+  <rect x="268" y="238" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="238" width="6" height="22" rx="3" fill="#9AA6B8"/>
+  <text x="854" y="254" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#47505E">0.05 M/s · 3,832.8 ms · 1.0×</text>
+
+  <rect x="46" y="280" width="808" height="38" rx="10" fill="#FFFFFF" stroke="#C5EAD7" stroke-width="1"/>
+  <text x="64" y="304" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#181A1D">478.23 M Merkle nodes/s (4 interior levels) · 1.894× vs Scalar (95% CI [1.580, 2.241], n_boot=5,000)</text>
+
+  <!-- Panel B: 200k Duplicate Bucketing -->
+  <rect x="28" y="350" width="844" height="196" rx="16" fill="#F8F9FA" stroke="#B8D4FF" stroke-width="1.2"/>
+  <text x="46" y="380" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="17" font-weight="800" fill="#1557C9">Panel B · 200k Duplicate Bucketing (152,332 Unique · 39,472 Clusters)</text>
+  <text x="854" y="380" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#4A5260">Speedup vs Py: 0 to 140×</text>
+  <line x1="46" y1="392" x2="854" y2="392" stroke="#DCE2EC" stroke-width="1"/>
+
+  <text x="46" y="426" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">C++20 AVX-512F (Zen 5)</text>
+  <rect x="268" y="410" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="410" width="246" height="22" rx="6" fill="#4285F4"/>
+  <text x="854" y="426" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#1557C9">132.44× · 3.71 ms · 1.04× Scalar</text>
+
+  <text x="46" y="466" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">C++20 Scalar Reference</text>
+  <rect x="268" y="450" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="450" width="236" height="22" rx="6" fill="#7C4DFF"/>
+  <text x="854" y="466" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#4D48D6">127.20× · 3.867 ms · 0 drift</text>
+
+  <text x="46" y="506" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">Python Bit-Exact Ref</text>
+  <rect x="268" y="490" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="490" width="6" height="22" rx="3" fill="#9AA6B8"/>
+  <text x="854" y="506" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#47505E">1.00× · 491.86 ms · 47,668 dup</text>
+
+  <!-- Panel C: 2,048-Node FormalWeaver Repo DAG Verifier -->
+  <rect x="28" y="562" width="844" height="196" rx="16" fill="#F8F9FA" stroke="#C7C6FF" stroke-width="1.2"/>
+  <text x="46" y="592" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="17" font-weight="800" fill="#4D48D6">Panel C · FormalWeaver Repo DAG Verifier (2,048 Nodes · 6,105 Edges)</text>
+  <text x="854" y="592" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#4A5260">Speedup vs Py: 0 to 7×</text>
+  <line x1="46" y1="604" x2="854" y2="604" stroke="#DCE2EC" stroke-width="1"/>
+
+  <text x="46" y="638" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">C++20 AVX-512F (Zen 5)</text>
+  <rect x="268" y="622" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="622" width="245" height="22" rx="6" fill="#34A853"/>
+  <text x="854" y="638" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#0A7740">6.60× · 5.85 ms · 1.08× [1.02, 1.33]</text>
+
+  <text x="46" y="678" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">C++20 Scalar Reference</text>
+  <rect x="268" y="662" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="662" width="227" height="22" rx="6" fill="#7C4DFF"/>
+  <text x="854" y="678" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#4D48D6">6.10× · 6.331 ms · 0 drift</text>
+
+  <text x="46" y="718" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#181A1D">Python Bit-Exact Ref</text>
+  <rect x="268" y="702" width="260" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="268" y="702" width="37" height="22" rx="4" fill="#9AA6B8"/>
+  <text x="854" y="718" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#47505E">1.00× · 38.63 ms · 0 drift</text>
+
+  <!-- Bottom 3 Verification Summary Cards -->
+  <g transform="translate(28,774)">
+    <rect x="0" y="0" width="270" height="104" rx="14" fill="#F8F9FA" stroke="#C7C6FF" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#7C4DFF"/>
+    <text x="16" y="38" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#4D48D6">24/24 Cohort A</text>
+    <text x="16" y="64" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="600" fill="#181A1D">7 Syntactic Misses Found</text>
+    <text x="16" y="88" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#3B4048">0 FP merges · 15+4 parity</text>
+  </g>
+  <g transform="translate(315,774)">
+    <rect x="0" y="0" width="270" height="104" rx="14" fill="#F8F9FA" stroke="#9CE3C8" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#34A853"/>
+    <text x="16" y="38" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#0A7740">12/12 Red-Team</text>
+    <text x="16" y="64" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="600" fill="#181A1D">ATK-01..12 Fail-Closed</text>
+    <text x="16" y="88" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#3B4048">BUG1a–BUG4 · 16/16 Z3</text>
+  </g>
+  <g transform="translate(602,774)">
+    <rect x="0" y="0" width="270" height="104" rx="14" fill="#F8F9FA" stroke="#B8D4FF" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#4285F4"/>
+    <text x="16" y="38" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#1557C9">Channel-1 Audit</text>
+    <text x="16" y="64" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="600" fill="#181A1D">12 Repos · 72 Mathlib4</text>
+    <text x="16" y="88" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#3B4048">3,052 thms · 0 writes</text>
+  </g>
+</svg>

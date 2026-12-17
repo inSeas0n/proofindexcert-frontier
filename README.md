@@ -1,96 +1,76 @@
-# ProofIndexCert (`v1.0.0`)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="ProofIndexCert v1.0.0: Proof-Carrying Theorem Equivalence Hashing, Smtlink-3 Lowering and Repo DAG Alignment" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
 
-**Proof-Carrying Modulo-Rewrite & Binder-Permutation Theorem Equivalence Hashing, Rewrite-Driven SMT-LIB Compilation & Dependency-Aware Formal Repository Alignment Certifier**
+<p align="center">
+  <a href="lean/VerifyAxioms.lean"><img src="https://img.shields.io/badge/Lean_4.37.0-83_Theorems_%C2%B7_0_Mathlib-1a73e8?style=flat-square" alt="Lean 4.37.0"></a>
+  <a href="formalization.yaml"><img src="https://img.shields.io/badge/Kernels-5%2F5_Paranoid_%2B_Palomar-188038?style=flat-square" alt="5-Kernel Audit"></a>
+  <a href="artifacts/golden_vectors.json"><img src="https://img.shields.io/badge/Parity-15%2B4_%C2%B7_0_Drift-0f9d58?style=flat-square" alt="3-Way Parity"></a>
+  <a href="https://github.com/inSeas0n/proofindexcert-frontier/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/proofindexcert-frontier/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0_%2F_CC--BY--4.0-5f6368?style=flat-square" alt="Licenses"></a>
+  <a href="llms.txt"><img src="https://img.shields.io/badge/Agents-llms.txt-7472fe?style=flat-square" alt="Agent Index"></a>
+</p>
 
-`ProofIndexCert` unifies four formal-ecosystem soundness laws inside a single Pure-`Init` Lean `4.37.0` proof tower (`63` audited public theorems, `0` Mathlib, `0` `sorryAx`, `0` `native_decide`, `0` `Classical.choice` on the constructive core), a fail-closed Z3 symbolic verifier (`16/16`), and a zero-dependency zero-FMA `C++20/AVX-512` native engine (`proofindexcert_avx512.dll`), closed by `EmitGoldenVectors.lean` 3-way semantic-fidelity parity (`0` mismatches):
+<!-- fleet:constellation:start -->
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification & Silicon](https://jordanendres.com/systems) · Related: [`dred-egglog`](https://github.com/inSeas0n/dred-egglog) · [`MathAbstract`](https://github.com/inSeas0n/MathAbstract) · [`eqabscert-frontier`](https://github.com/inSeas0n/eqabscert-frontier) · [`datalog-guard-frontier`](https://github.com/inSeas0n/datalog-guard-frontier) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+<!-- fleet:constellation:end -->
 
-| Law | Formal Guarantee | Refuted Bug Class (`SAT` / Kernel Witnesses) |
-| :---: | :--- | :--- |
-| **`PI1`** | Confluent De Bruijn $\alpha$-normalization, currying/uncurrying, $x \notin \mathrm{FV}(B)$-guarded binder permutation, and `And`/`Or`/`Eq`/`Add` canonical hashing (`arXiv:2611.29603`) | **`BUG1a`:** Illegal dependent-binder swap `(n : Nat) -> (v : Vec n)`. **`BUG1b`:** Non-commutative `Imp`/`Sub`/`Div` merge. |
-| **`PI2`** | `Smtlink 3` rewrite-driven typed SMT-LIB2 lowering (`Nat`/`UInt32`/`Int`/`Bool`) with explicit truncation, wraparound, and `y != 0` guard discharge (`arXiv:2612.05749`) | **`BUG2a`:** Dropped `Nat` truncation `(0 - 1) + 1 = 1 != 0`. **`BUG2b`:** Dropped `UInt32` wraparound `1 + (2^32 - 1) = 0`. **`BUG2c`:** Dropped `div 0`. |
-| **`PI3`** | `FormalWeaver` topological rank acyclicity, frozen-upstream Merkle-DAG preservation, and canonical `PI1` spec-hash semantic alignment (`arXiv:2611.40218`) | **`BUG3a`:** Spec-weakening cheats (`False -> (P /\ Q)`, conjunction drop) compiling `0 sorry`. **`BUG3b`:** Upstream hash drift (`101 -> 202`). |
-| **`PI4`** | Mandatory `SAT(H)` hypothesis-inhabitation anti-vacuity gate before accepting `UNSAT(H /\ ~phi)` + 3-way `SCI=∞` closure (`arXiv:2610.08144`) | **`BUG4`:** Contradictory hypotheses `x > 5 /\ x < 3` trivially yielding spurious `UNSAT` for `False`. |
+# ProofIndexCert (`v1.0.0`): Proof-Carrying Theorem Hashing, SMT-LIB Lowering & Repo DAG Alignment
 
----
+**Author:** Jordan D. Endres (`Independent Researcher`, ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X), [jordanendres.com](https://jordanendres.com)) · **Preprint:** [Preprint PDF (`v1.0.0`)](https://github.com/inSeas0n/proofindexcert-frontier/releases/download/v1.0.0/proofindexcert-frontier-v1.0.0.pdf) ([LaTeX Source](paper/main.tex), [CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0))
 
-## Verified Proof, Parity & Benchmark Results (`0 B` GPU)
+> **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.
 
-- **Pure-`Init` Lean `4.37.0` Tower (`lean/`):** `6` modules, **`63` public theorems** audited in `VerifyAxioms.lean` (`26` headline challenges pinned with `#guard_msgs` in `Challenge.lean`), `0` Mathlib, `0` `sorryAx`, `0` `native_decide`, `0` `Lean.ofReduceBool`, `0` `bv_decide`, `0` `grind`, `0` `Classical.choice` across `SmtRewriteLower`, `RepoDAGAlignment`, and `AntiVacuityGuard`.
-- **Palomar 5-Kernel Paranoid Audit:** Passed (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `0` violations).
-- **Negative Kernel Controls (`lean/neg/neg_01..neg_10.lean`):** **`10 / 10`** fail genuine Lean kernel elaboration (`rc = 1`).
-- **Z3 Symbolic Verification (`proofs/symbolic/verify_proofindexcert_z3.py`):** **`16 / 16`** checks pass (`0` `z3.unknown` accepts, Z3 `5.5.0`).
-- **Cohort A (`artifacts/phase1_report.json`):** **`100%` 3-way bit-exact parity** (`Lean 4.37.0 <-> Python/Z3 <-> C++20/AVX-512` across `15/15` pair cases, `4/4` DAG nodes, and SHA-256 sidecar `18841caa1c9d...`, `0` mismatches) + **`24 / 24`** structured indexing, `Smtlink 3`, and Flocq-style `FormalWeaver` suites (`0%` false-positive merges).
-- **Cohort B (Channel-1 Read-Only Audit + `200,000`-Theorem Zen 5 AVX-512 Benchmark):**
-  - Strictly read-only audit (`0` writes): `12` Constellation Lean `4.37.0` repos (`1,160` theorems, `12/12` acyclic module DAGs), `72` bounded non-recursive `mathlib4/Mathlib` files across `26` domains (`1,892` theorems), and `4` local SQLite formal shelves opened via `?mode=ro&immutable=1` (`92,253` chunks, `unchanged_mtime_and_size = true`).
-  - Quiescent Ryzen 7 9800X3D (`200,000` theorems / `1,649,948` Merkle nodes, `0` mismatches, `n_boot = 5,000` paired cluster-bootstrap 95% CIs):
-    - **200k Merkle Batch Hash:** `3.450 ms` AVX-512 (**`57.97M` theorems/sec**, **`478.23M` nodes/sec**) vs `6.535 ms` C++20 Scalar (**`1.89x`**, 95% CI `[1.58x, 2.24x]`) vs `3,832.8 ms` Python (**`1,111x`**).
-    - **200k Duplicate Bucketing:** `3.714 ms` AVX-512 vs `3.867 ms` C++20 Scalar (`1.04x`) vs `491.9 ms` Python (**`132x`**), `0` bucket digest mismatches.
-    - **2,048-Node FormalWeaver DAG Verifier (`6,105` edges):** `5.848 ms` AVX-512 vs `6.331 ms` C++20 Scalar (**`1.08x`**, 95% CI `[1.02x, 1.33x]`) vs `38.6 ms` Python (**`6.6x`**).
-- **Cohort C (Adversarial Red-Team Matrix):** **`12 / 12`** attacks (`ATK-01..ATK-12`) blocked fail-closed.
+## Four Formal Soundness Laws (`PI1`–`PI4`, Strictly `0 B` GPU)
 
----
+`ProofIndexCert v1.0.0` unifies four formal-ecosystem soundness laws across Pure-`Init` Lean `4.37.0`, fail-closed Z3 `5.5.0`, and zero-dep zero-FMA `C++20/AVX-512` with 3-way bit-exact parity (`0` mismatches):
 
-## Quickstart
+1. **`PI1` Modulo-Rewrite & Binder Hashing (arXiv:2611.29603):** De Bruijn α-normalization, currying, `x ∉ FV(B)`-guarded binder swaps, and `And`/`Or`/`Eq`/`Add` hashing; blocks dependent swaps (`BUG1a`) and `Imp`/`Sub`/`Div` merges (`BUG1b`).
+2. **`PI2` `Smtlink 3` Typed Lowering (arXiv:2612.05749):** Typed `Nat`/`UInt32`/`Int`/`Bool` SMT-LIB lowering discharging `a >= b`, `x + y < 2^32`, and `y != 0`; blocks truncation (`BUG2a`), wraparound (`BUG2b`), and `div 0` (`BUG2c`).
+3. **`PI3` `FormalWeaver` Repo DAG Alignment (arXiv:2611.40218):** Topological acyclicity, frozen-upstream Merkle pins, and `PI1` spec-hash alignment; blocks `0`-sorry spec weakening (`BUG3a`) and upstream hash drift (`BUG3b`).
+4. **`PI4` Mandatory `SAT(H)` Anti-Vacuity (arXiv:2610.08144):** Requires an explicit `SAT(H)` witness before accepting `UNSAT(H /\ ~phi)`; blocks contradictory-hypothesis vacuous proofs (`BUG4`: `x > 5 /\ x < 3`).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bench-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/bench-light.svg">
+    <img alt="ProofIndexCert v1.0.0 Sealed Zen 5 AVX-512F and Channel-1 Benchmarks" src="assets/bench-light.svg" width="100%">
+  </picture>
+</p>
+
+## Verified Release Metrics (`v1.0.0`, `0 B` GPU)
+
+| Gate | Verified Outcome | Source |
+| :--- | :--- | :--- |
+| **Lean `4.37.0` Tower** | **83 pos. thms** (`63` public / `6` modules; `26` `#guard_msgs`; `0` Mathlib/`sorryAx`/`native_decide`/`grind`) | [VerifyAxioms.lean](lean/VerifyAxioms.lean) |
+| **5-Kernel + Palomar** | **5/5 kernels** (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`), `palomar_ready=true` | [formalization.yaml](formalization.yaml) |
+| **Neg & Z3 Suite** | **10/10** failing `lean/neg/` (`rc=1`) · **16/16** Z3 `5.5.0` (`0` `z3.unknown`, `BUG1a`–`BUG4`) | [verify_proofindexcert_z3.py](proofs/symbolic/verify_proofindexcert_z3.py) |
+| **3-Way Parity** | **100% bit-exact** (`15/15` pairs + `4/4` DAG nodes, `0` drift, SHA-256 `18841caa1c9d...`) | [golden_vectors.json](artifacts/golden_vectors.json) |
+| **Cohort A Suites** | **24/24** suites (`7` syntactic misses recovered via canonicalization, `0` false-positive merges) | [phase1_report.json](artifacts/phase1_report.json) |
+| **200k Merkle Hash** | **`3.45 ms`** Zen 5 AVX-512F (**`57.97 M`/s**, **`478.23 M` nodes/s**, **`1,110.93x`** Py, **`1.894x`** Scalar CI `[1.580, 2.241]`) | [proofindexcert_avx512.cpp](csrc/proofindexcert_avx512.cpp) |
+| **200k Dedup & DAG** | Dedup **`3.714 ms`** (`132.44x` Py, `152,332` unique / `39,472` clusters); `2,048`-node DAG **`5.848 ms`** (`6.6x` Py) | [phase1_report.json](artifacts/phase1_report.json) |
+| **Channel-1 Audit** | Read-only (`0` writes): `12` repos (`1,160` thms, `27` clusters), `72` `mathlib4` (`1,892` thms, `44` clusters), `4` Hippo shelves | [channel1_audit.py](src/proofindexcert/channel1_audit.py) |
+| **Red-Team & Suite** | **12/12** attacks (`ATK-01..12`) blocked fail-closed · `14/14` `pytest`, `0` `ruff`/`ty` | [run_all_cohorts.py](bench/run_all_cohorts.py) |
+
+## Quickstart & Sequential Verification (`0 B` GPU, `concurrency = 1`)
 
 ```bash
-# 1. Build Lean 4.37.0 proof tower, audit axioms & emit golden vectors (sequential)
+export CUDA_VISIBLE_DEVICES=-1
+sha256sum -c SHA256SUMS.txt
 lake -d lean build
 (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
 (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
-
-# 2. Install Python environment & run Z3, 3-way verifier, and test suite
 uv sync --extra dev
 uv run --no-sync python proofs/symbolic/verify_proofindexcert_z3.py
-uv run --no-sync proofindexcert verify-golden
-uv run --no-sync python -m pytest -v
+uv run --no-sync proofindexcert verify-golden --require-native
+uv run --no-sync pytest -v && uv run --no-sync ruff check && uv run --no-sync ty check
 ```
 
-### Drop-In Python API (`Law 5A1`)
+## Licensing & AI Assistance
 
-```python
-from proofindexcert import (
-    SmtTerm,
-    SortTag,
-    ThmExpr,
-    canonical_theorem_hash,
-    compile_to_smtlib_certified,
-    find_duplicate_theorems,
-    verify_repo_translation_dag,
-)
-
-# PI1: Modulo-rewrite & binder-permutation canonical hash
-e1 = ThmExpr.imp_e(ThmExpr.and_e(ThmExpr.atom(0), ThmExpr.atom(1)), ThmExpr.atom(2))
-e2 = ThmExpr.imp_e(ThmExpr.atom(1), ThmExpr.imp_e(ThmExpr.atom(0), ThmExpr.atom(2)))
-h1, _ = canonical_theorem_hash(e1)
-h2, _ = canonical_theorem_hash(e2)
-assert h1 == h2
-
-# PI2 + PI4: Smtlink-3 guarded compilation with mandatory SAT(H) anti-vacuity gate
-a, b = SmtTerm.var("a", "Nat"), SmtTerm.var("b", "Nat")
-receipt = compile_to_smtlib_certified(
-    variables={"a": "Nat", "b": "Nat"},
-    hypotheses=[SmtTerm.ge(a, b)],
-    goal=SmtTerm.eq(SmtTerm.add(SmtTerm.sub(a, b), b), a),
-)
-assert receipt.status == "CERTIFIED_VALID" and receipt.anti_vacuity_sat
-```
-
----
-
-## Repository Layout
-
-- `lean/ProofIndexCert/` — 6 Pure-`Init` Lean `4.37.0` modules (`ThmExprIR`, `RewriteHash`, `SmtRewriteLower`, `RepoDAGAlignment`, `AntiVacuityGuard`, `GoldenAndChallenge`).
-- `lean/{VerifyAxioms,EmitGoldenVectors,Challenge}.lean` + `lean/neg/neg_01..neg_10.lean` — axiom audit, golden-vector emitter, Palomar challenge, and 10 negative controls.
-- `proofs/symbolic/verify_proofindexcert_z3.py` — fail-closed Z3 `PI1`–`PI4` & `BUG1a`–`BUG4` verification suite.
-- `csrc/proofindexcert_avx512.{h,cpp}` — zero-dep zero-FMA `C++20/AVX-512` Merkle hasher, duplicate bucketer, DAG verifier & FIPS 180-4 SHA-256.
-- `src/proofindexcert/` — Python IR, canonicalizer, `Smtlink 3` compiler, `FormalWeaver` DAG verifier, read-only Channel-1 adapter, Lean emitter, ctypes bridge, 3-way verifier, drop-in shim & CLI.
-- `bench/run_all_cohorts.py` & `artifacts/{golden_vectors.json,phase1_report.json}` — reproducible 3-cohort benchmark runner and verified receipts.
-
----
-
-## Licensing, Attribution & Non-Affiliation Disclosure
-
-- **Code:** MIT License ([LICENSE](LICENSE)) — Copyright (c) 2026 Jordan D. Endres.
-- **Formal Proofs, Golden Vectors & Benchmark Artifacts:** CC0 1.0 Universal ([LICENSE-DATA-CC0](LICENSE-DATA-CC0)).
-- **Author:** Jordan D. Endres (ORCID `0009-0007-1081-324X`). Assisted by Gemini 4 Neon xHigh with independent human review and machine-checked Lean 4 / Z3 / native verification.
-- **Independent Research Disclaimer:** This repository is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+- **AI Assistance:** Assisted by **Gemini 4 Neon xHigh**; all theorems, golden vectors, native kernels, and audit receipts are independently machine-checked via Lean `4.37.0`, 5 proof kernels, Z3, and `pytest`.
+- **Hybrid Licensing:** Code under **[MIT](LICENSE)**; Lean proofs, golden vectors, and audit artifacts under **[CC0-1.0](LICENSE-DATA-CC0)**; technical report and figures (`paper/`) under **[CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0)**. Manifest: [SHA256SUMS.txt](SHA256SUMS.txt) · Metadata: [CITATION.cff](CITATION.cff), [codemeta.json](codemeta.json).

@@ -17,3 +17,13 @@ artifacts/build/*.dylib
 out/
 .DS_Store
 Thumbs.db
+
+# Compiled LaTeX manuscript binaries & intermediates (track paper/assets/*.pdf)
+paper/*.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.xdv
