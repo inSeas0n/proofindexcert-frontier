@@ -1,59 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="ProofIndexCert v1.0.0: Proof-Carrying Theorem Equivalence Hashing, Smtlink-3 Lowering and Repo DAG Alignment" style="font-variant-numeric:tabular-nums">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 418" width="900" height="418" role="img" aria-labelledby="proofidx-hero-light-t proofidx-hero-light-d">
+  <title id="proofidx-hero-light-t">ProofIndexCert: Theorem Index &amp; DAG</title>
+  <desc id="proofidx-hero-light-d">Modulo-Rewrite Hashing, Smtlink-3 Lowering, FormalWeaver DAG &amp; SAT Anti-Vacuity</desc>
   <defs>
-    <linearGradient id="pic-l-top" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4285F4"/>
-      <stop offset="33%" stop-color="#EA4335"/>
-      <stop offset="66%" stop-color="#FBBC04"/>
-      <stop offset="100%" stop-color="#34A853"/>
+    <linearGradient id="proofidx-hero-light-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3085FF"/>
+      <stop offset="20%" stop-color="#81A2FD"/>
+      <stop offset="44%" stop-color="#FE53A0"/>
+      <stop offset="58%" stop-color="#FC413F"/>
+      <stop offset="76%" stop-color="#FDC701"/>
+      <stop offset="90%" stop-color="#01AD57"/>
+      <stop offset="100%" stop-color="#3CC5E9"/>
     </linearGradient>
-    <linearGradient id="pic-l-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F8F9FA"/>
-    </linearGradient>
-    <clipPath id="pic-l-clip">
-      <rect x="2" y="2" width="896" height="408" rx="18"/>
+    <clipPath id="proofidx-hero-light-card-clip">
+      <rect x="8" y="8" width="884" height="402" rx="20"/>
     </clipPath>
+    <radialGradient id="proofidx-hero-light-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#7472FE" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#7472FE" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#7472FE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="proofidx-hero-light-emb-bg" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#17243B"/>
+      <stop offset="58%" stop-color="#0D1624"/>
+      <stop offset="100%" stop-color="#070B12"/>
+    </radialGradient>
   </defs>
-  <g clip-path="url(#pic-l-clip)">
-    <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#pic-l-bg)" stroke="#DCE3EE" stroke-width="1.5"/>
-    <rect x="2" y="2" width="896" height="5" fill="url(#pic-l-top)"/>
-    <text x="34" y="54" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="36" font-weight="700" fill="#18202C">ProofIndexCert</text>
-    <rect x="326" y="29" width="84" height="28" rx="14" fill="#E8F0FE" stroke="#C5DAFC" stroke-width="1"/>
-    <text x="368" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#1A73E8">v1.0.0</text>
-    <rect x="422" y="29" width="136" height="28" rx="14" fill="#E6F8EF" stroke="#B6ECD0" stroke-width="1"/>
-    <text x="490" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D7A44">0 B GPU · CPU</text>
-    <rect x="570" y="29" width="128" height="28" rx="14" fill="#F3E8FF" stroke="#DDD6FE" stroke-width="1"/>
-    <text x="634" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#7C3AED">5/5 Kernels</text>
-    <text x="34" y="88" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="16" font-weight="500" fill="#465366">Proof-Carrying Theorem Equivalence Hashing · Smtlink-3 Lowering &amp; Repo DAG Alignment</text>
-
-    <g transform="translate(34,116)">
-      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
-      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#1A73E8">PURE-INIT LEAN 4.37.0 + PALOMAR</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="700" fill="#18202C">83 Theorems · 5/5 Kernels</text>
-      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">63 public · 0 Mathlib · 10/10 neg · 16/16 Z3</text>
-    </g>
-
-    <g transform="translate(460,116)">
-      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
-      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D7A44">3-WAY PARITY &amp; COHORT A</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="700" fill="#18202C">100% Parity · 24/24 Suites</text>
-      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">15 pairs + 4 DAG · 7 misses recovered · 0 FP</text>
-    </g>
-
-    <g transform="translate(34,252)">
-      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
-      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#7C3AED">ZEN 5 AVX-512F (200K THEOREMS)</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="700" fill="#18202C">57.97 M/s · 1,111× vs Py</text>
-      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">3.45 ms hash · 478.2 M nodes/s · 1.89× Scalar</text>
-    </g>
-
-    <g transform="translate(460,252)">
-      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
-      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#B45309">CHANNEL-1 AUDIT &amp; RED-TEAM</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="700" fill="#18202C">12/12 Blocked · 0 Writes</text>
-      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">12 repos · 72 mathlib4 · 4 Hippo · 3,052 thms</text>
-    </g>
-
-    <text x="34" y="398" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#5D6B7E">Jordan D. Endres (Independent Researcher) · MIT / CC0-1.0 / CC-BY-4.0 · PI1–PI4 &amp; BUG1a–BUG4</text>
+  <rect x="8" y="8" width="884" height="402" rx="20" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="1.2"/>
+  <g clip-path="url(#proofidx-hero-light-card-clip)">
+    <rect x="8" y="8" width="884" height="402" fill="url(#proofidx-hero-light-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#proofidx-hero-light-crown)"/>
+  </g>
+  <g>
+    <circle cx="104.0" cy="112.0" r="66.0" fill="url(#proofidx-hero-light-emb-bg)" stroke="#2E4E80" stroke-width="2.5"/>
+    <line x1="72.3" y1="109.4" x2="135.7" y2="109.4" stroke="#FF595E" stroke-width="2" stroke-dasharray="4 3" opacity="0.88"/>
+    <line x1="104.0" y1="76.4" x2="72.3" y2="109.4" stroke="#1CD173" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="104.0" y1="76.4" x2="135.7" y2="109.4" stroke="#1CD173" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="72.3" y1="109.4" x2="81.6" y2="143.7" stroke="#4C96FF" stroke-width="2.1" stroke-linecap="round"/>
+    <line x1="135.7" y1="109.4" x2="126.4" y2="143.7" stroke="#8D8BFF" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="104.0" cy="76.4" r="12" fill="#1CD173" fill-opacity="0.22"/>
+    <circle cx="104.0" cy="76.4" r="7.2" fill="#1CD173" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="72.3" cy="109.4" r="6.2" fill="#4C96FF" stroke="#E0EEFF" stroke-width="1.6"/>
+    <circle cx="135.7" cy="109.4" r="6.2" fill="#8D8BFF" stroke="#ECEBFF" stroke-width="1.6"/>
+    <circle cx="81.6" cy="143.7" r="5.0" fill="#FFD22E" stroke="#FFF4C2" stroke-width="1.3"/>
+    <circle cx="126.4" cy="143.7" r="5.0" fill="#38C9AA" stroke="#D8FFF4" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(208.0,50.0)">
+    <path d="M 0 -8.0 A 8.0 8.0 0 0 1 8.0 0" fill="none" stroke="#4285F4" stroke-width="3.4"/>
+    <path d="M 8.0 0 A 8.0 8.0 0 0 1 0 8.0" fill="none" stroke="#EA4335" stroke-width="3.4"/>
+    <path d="M 0 8.0 A 8.0 8.0 0 0 1 -8.0 0" fill="none" stroke="#FBBC04" stroke-width="3.4"/>
+    <path d="M -8.0 0 A 8.0 8.0 0 0 1 0 -8.0" fill="none" stroke="#34A853" stroke-width="3.4"/>
+    <circle cx="0" cy="0" r="3.7" fill="#FFFFFF"/>
+  </g>
+  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.6" font-weight="700" letter-spacing="0.35" fill="#4D48D6">PURE-INIT LEAN 4.37.0 + Z3 + AVX-512F · v1.0.0 · 0 B GPU</text>
+  <text x="198" y="106" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="33.5" font-weight="800" letter-spacing="-0.6" fill="#181A1D">ProofIndexCert: Theorem Index &amp; DAG</text>
+  <text x="198" y="137" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#3B4048">Modulo-Rewrite Hashing, Smtlink-3 Lowering,</text>
+  <text x="198" y="170" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#3B4048">FormalWeaver DAG &amp; SAT Anti-Vacuity</text>
+  <g transform="translate(32.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#C7C6FF" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#7472FE"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">83 Lean + 10 Neg</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#4D48D6">63 pub · 0 sorry · 0 Mathlib</text>
+  </g>
+  <g transform="translate(458.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#B8D4FF" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#3085FF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">57.97 M thms/s</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#1557C9">1,111× Py · 1.89× Sc AVX-512</text>
+  </g>
+  <g transform="translate(32.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#9CE3C8" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#01AD57"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">24/24 Cohort A</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#0A7740">16/16 Z3 · 7/7 misses recovered</text>
+  </g>
+  <g transform="translate(458.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#FCDFA0" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#E5A000"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">12/12 Red-Team</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#945200">12 repos + 72 Mathlib audited</text>
   </g>
 </svg>

@@ -22,7 +22,7 @@
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{assets/fig1_proofindexcert_hybrid.pdf}
-\jdcaptiontwo{ProofIndexCert four-law soundness architecture, Zen~5 \texttt{AVX-512F} \texttt{200,000}-theorem scaling, and read-only Channel-1 ecosystem audit.}{\textbf{a}, Unified \texttt{ThmExprIR} De~Bruijn and SplitMix64 Merkle AST spanning modulo-rewrite and $x \notin \mathrm{FV}(B)$-guarded binder canonical hashing (\texttt{PI1}), \texttt{Smtlink~3} typed SMT-LIB lowering (\texttt{PI2}), \texttt{FormalWeaver} frozen-upstream repository DAG alignment (\texttt{PI3}), and mandatory \texttt{SAT($H$)} anti-vacuity inhabitation (\texttt{PI4}), locked by \textbf{100\%} 3-way golden parity (\texttt{0} drift) across Pure-\texttt{Init} Lean~4.37.0 (\texttt{5/5} kernels), \texttt{Z3~5.5.0}, and C++20/\texttt{AVX-512}. \textbf{b}, Quiescent Zen~5 \texttt{AVX-512F} batch hashing over \texttt{200,000} theorems (\texttt{1,649,948} Merkle nodes, \texttt{4} interior levels) completes in \textbf{3.45~ms} (\textbf{57.97~M thms/s}, \textbf{478.23~M nodes/s}, \textbf{1,110.93$\times$} vs.\ Python, \textbf{1.894$\times$} vs.\ scalar), while \texttt{200k} duplicate bucketing (\texttt{152,332} unique, \texttt{39,472} clusters) completes in \textbf{3.714~ms} (\textbf{132.44$\times$} vs.\ Python). \textbf{c}, \texttt{2,048}-node / \texttt{6,105}-edge FormalWeaver DAG verification completes in \textbf{5.848~ms} (\textbf{6.60$\times$} vs.\ Python, \textbf{1.083$\times$} vs.\ scalar) alongside strictly read-only (\texttt{0} writes) audits of \texttt{12} Constellation repos (\texttt{1,160} thms), \texttt{72} \texttt{mathlib4} files (\texttt{1,892} thms), and \texttt{4} Hippo shelves (\texttt{92,253} chunks).}
+\jdcaptiontwo{ProofIndexCert four-law soundness architecture, Zen~5 \texttt{AVX-512F} native latency scaling, and log-scale baseline speedups.}{\textbf{a}, Unified \texttt{ThmExprIR} De~Bruijn and SplitMix64 Merkle architecture spanning modulo-rewrite and $x \notin \mathrm{FV}(B)$-guarded binder canonical hashing plus \texttt{Smtlink~3} typed lowering (\texttt{PI1}--\texttt{PI2}: \texttt{24/24} suites, \texttt{7} recovered misses, \texttt{0} false-positive merges, \texttt{58.0M} thms/s), \texttt{FormalWeaver} frozen-upstream DAG alignment and mandatory \texttt{SAT($H$)} anti-vacuity (\texttt{PI3}--\texttt{PI4}: read-only Channel-1 audit across \texttt{12} repos / \texttt{1,160} thms, \texttt{72} \texttt{mathlib4} files / \texttt{1,892} thms, and \texttt{4} Hippo shelves with \texttt{0} writes), and Pure-\texttt{Init} Lean~4.37.0 (\texttt{83} pos.\ thms, \texttt{63} pub., \texttt{26} Challenge, \texttt{5/5} kernels, \texttt{10/10} neg) + \texttt{Z3~5.5.0} (\texttt{16/16}), locked by \texttt{15+4} 3-way parity and \texttt{12/12} red-team blocking. \textbf{b}, Quiescent Zen~5 native median latency (\texttt{C++20} scalar vs.\ \texttt{AVX-512F}, lower is better) over \texttt{1.65M} Merkle nodes (\texttt{0} mismatches): \texttt{200k} batch hashing (\texttt{6.54} $\to$ \textbf{3.45~ms}), \texttt{200k} duplicate bucketing (\texttt{3.87} $\to$ \textbf{3.71~ms}), and \texttt{2,048}-node DAG verification (\texttt{6.33} $\to$ \textbf{5.85~ms}). \textbf{c}, Zen~5 \texttt{AVX-512F} speedups ($\log_{10}\times$, higher is better): \textbf{1,111$\times$} \texttt{200k} Hash vs.\ Python, \textbf{132.4$\times$} \texttt{200k} Dedup vs.\ Python, \textbf{6.60$\times$} \texttt{2,048}-node DAG vs.\ Python, and \textbf{1.89$\times$} \texttt{200k} Hash vs.\ scalar.}
 \label{fig:hero}
 \end{figure*}
 
@@ -40,7 +40,7 @@ Large formal libraries such as \texttt{mathlib4}~\cite{mathlib2020} now span hun
   \item \textbf{\texttt{BUG4} (Vacuous \texttt{UNSAT} Acceptance):} Accepting $\mathrm{UNSAT}(H \land \neg \varphi)$ without first certifying $\mathrm{SAT}(H)$ allows contradictory hypothesis contexts (such as $x > 5 \land x < 3$) to certify $\bot$ vacuously~\cite{hansen2026navierstokes}.
 \end{enumerate}
 
-\textbf{ProofIndexCert} (\texttt{v1.0.0}) closes all four failure modes inside one strictly CPU-only (\texttt{0~B} GPU) proof-carrying architecture. Every canonicalization, SMT lowering guard, topological DAG alignment check, and anti-vacuity rule is proven in Pure-\texttt{Init} Lean~4.37.0~\cite{demoura2021lean4} (\textbf{83} positive theorems across \texttt{10} files; \textbf{5/5} independent kernels; \textbf{10/10} failing negative controls), mirrored in an independent fail-closed \texttt{Z3~5.5.0}~\cite{demoura2008z3} suite (\textbf{16/16}), and compiled into a zero-dependency zero-FMA C++20/\texttt{AVX-512} engine locked by \textbf{100\%} 3-way golden parity (\texttt{0} mismatches).
+\textbf{ProofIndexCert} (\texttt{v1.0.0}) closes all four failure modes inside one strictly CPU-only (\texttt{0~B} GPU) proof-carrying architecture. Every canonicalization, SMT lowering guard, topological DAG alignment check, and anti-vacuity rule is proven in Pure-\texttt{Init} Lean~4.37.0~\cite{demoura2021lean4} (\textbf{83} positive theorems across \texttt{10} files; \textbf{5/5} independent kernels; \textbf{10/10} failing negative controls; \hyperref[sec:lean]{Pure-Init Lean 4.37.0 Tower}), mirrored in an independent fail-closed \texttt{Z3~5.5.0}~\cite{demoura2008z3} suite (\textbf{16/16}), and compiled into a zero-dependency zero-FMA C++20/\texttt{AVX-512} engine locked by \textbf{100\%} 3-way golden parity (\texttt{0} mismatches; \hyperref[sec:parity]{Three-Way Semantic Fidelity}), validated across Cohorts~A--C (\hyperref[sec:bench]{Sealed Cohorts A, B \& C}).
 
 % ============================================================================
 \section{Pure-\texttt{Init} Lean~4.37.0 Tower \& Five-Kernel Palomar Audit}
@@ -102,32 +102,32 @@ To guarantee that fast native indexing and symbolic SMT checks match the Lean ke
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\sffamily\footnotesize]
   % Stage 1: Lean Golden Emitter
   \draw[rounded corners=3pt,draw=GRBlue,fill=GRBlueSoft,line width=0.85pt]
-    (0.0,1.45) rectangle (3.70,3.25);
-  \node[align=center,text=GRInk] at (1.85,2.78) {\textbf{1. Pure-\texttt{Init} Lean 4.37.0}\\ {\scriptsize\textbf{\texttt{EmitGoldenVectors.lean}}}};
-  \node[align=center,text=GRSlate] at (1.85,1.92) {83 pos.\ thms $\cdot$ 5/5 kernels\\15 pair cases + 4 DAG nodes\\\texttt{SHA-256 = 18841caa...}};
+    (0.0,1.45) rectangle (3.70,3.45);
+  \node[align=center,text=GRInk] at (1.85,2.96) {\textbf{1. Pure-\texttt{Init} Lean 4.37.0}\\ {\scriptsize\textbf{\texttt{EmitGoldenVectors.lean}}}};
+  \node[align=center,text=GRSlate] at (1.85,2.06) {83 pos.\ thms $\cdot$ 5/5 kernels\\15 pair cases + 4 DAG nodes\\\texttt{SHA-256 = 18841caa...}};
 
   % Stage 2: Z3 Symbolic + Anti-Vacuity
   \draw[rounded corners=3pt,draw=AGVioletInk,fill=AGVioletSoft,line width=0.85pt]
-    (4.30,1.45) rectangle (8.25,3.25);
-  \node[align=center,text=GRInk] at (6.275,2.78) {\textbf{2. Fail-Closed \texttt{Z3 5.5.0}}\\ {\scriptsize\textbf{\texttt{verify\_proofindexcert\_z3.py}}}};
-  \node[align=center,text=GRSlate] at (6.275,1.92) {16/16 checks $\cdot$ 0 \texttt{unknown}\\Mandatory \texttt{SAT(H)} + \texttt{UNSAT}\\All \texttt{BUG1a}--\texttt{BUG4} witnesses};
+    (4.30,1.45) rectangle (8.25,3.45);
+  \node[align=center,text=GRInk] at (6.275,2.96) {\textbf{2. Fail-Closed \texttt{Z3 5.5.0}}\\ {\scriptsize\textbf{\texttt{verify\_proofindexcert\_z3.py}}}};
+  \node[align=center,text=GRSlate] at (6.275,2.06) {16/16 checks $\cdot$ 0 \texttt{unknown}\\Mandatory \texttt{SAT(H)} + \texttt{UNSAT}\\All \texttt{BUG1a}--\texttt{BUG4} witnesses};
 
   % Stage 3: C++20 / AVX-512 Native Engine
   \draw[rounded corners=3pt,draw=GRGreen,fill=AGGreenSoft,line width=0.85pt]
-    (8.85,1.45) rectangle (12.75,3.25);
-  \node[align=center,text=GRInk] at (10.80,2.78) {\textbf{3. Zero-Dep \texttt{C++20/AVX-512}}\\ {\scriptsize\textbf{\texttt{proofindexcert\_avx512.cpp}}}};
-  \node[align=center,text=GRSlate] at (10.80,1.92) {8-wide \texttt{ZMM} SplitMix64 Merkle\\57.97 M thms/s (478.2 M nodes/s)\\AVX-512 = Scalar = Python};
+    (8.85,1.45) rectangle (12.75,3.45);
+  \node[align=center,text=GRInk] at (10.80,2.96) {\textbf{3. Zero-Dep \texttt{C++20/AVX-512}}\\ {\scriptsize\textbf{\texttt{proofindexcert\_avx512.cpp}}}};
+  \node[align=center,text=GRSlate] at (10.80,2.06) {8-wide \texttt{ZMM} SplitMix64 Merkle\\57.97 M thms/s (478.2 M nodes/s)\\AVX-512 = Scalar = Python};
 
   % Stage 4: Fail-Closed Red-Team Gate
   \draw[rounded corners=3pt,draw=AGGoldInk,fill=AGGoldSoft,line width=0.90pt]
-    (13.35,1.45) rectangle (16.95,3.25);
-  \node[align=center,text=GRInk] at (15.15,2.78) {\textbf{4. Fail-Closed Red-Team}\\ {\scriptsize\textbf{Cohort C (\texttt{ATK-01..12})}}};
-  \node[align=center,text=GRSlate] at (15.15,1.92) {12/12 attacks rejected\\Strict schema + SHA-256\\Read-only Channel-1 audit};
+    (13.35,1.45) rectangle (16.95,3.45);
+  \node[align=center,text=GRInk] at (15.15,2.96) {\textbf{4. Fail-Closed Red-Team}\\ {\scriptsize\textbf{Cohort C (\texttt{ATK-01..12})}}};
+  \node[align=center,text=GRSlate] at (15.15,2.06) {12/12 attacks rejected\\Strict schema + SHA-256\\Read-only Channel-1 audit};
 
   % Connectors between top stages
-  \draw[<->,line width=0.95pt,color=GRBlueDeep] (3.70,2.35) -- (4.30,2.35);
-  \draw[<->,line width=0.95pt,color=AGVioletInk] (8.25,2.35) -- (8.85,2.35);
-  \draw[->,line width=0.95pt,color=GRGreen] (12.75,2.35) -- (13.35,2.35);
+  \draw[<->,line width=0.95pt,color=GRBlueDeep] (3.70,2.45) -- (4.30,2.45);
+  \draw[<->,line width=0.95pt,color=AGVioletInk] (8.25,2.45) -- (8.85,2.45);
+  \draw[->,line width=0.95pt,color=GRGreen] (12.75,2.45) -- (13.35,2.45);
 
   % Golden Parity Bus
   \draw[rounded corners=2.5pt,draw=GRBlueDeep,fill=GRPill,line width=0.7pt]
