@@ -1,0 +1,41 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ProofIndexCert",
+  "version": "1.0.0",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "description": "Proof-Carrying Modulo-Rewrite & Binder-Permutation Theorem Equivalence Hashing, Rewrite-Driven SMT-LIB Compilation & Dependency-Aware Formal Repository Alignment Certifier (Pure-Init Lean 4.37.0 + Z3 + C++20/AVX-512, strictly 0 B GPU).",
+  "codeRepository": "https://github.com/inSeas0n/proofindexcert-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "C++",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com"
+    }
+  ],
+  "keywords": [
+    "formal-verification",
+    "lean4",
+    "theorem-hashing",
+    "binder-permutation",
+    "smt-lib",
+    "z3",
+    "merkle-dag",
+    "avx-512",
+    "proof-carrying-code",
+    "anti-vacuity"
+  ]
+}

@@ -1,0 +1,292 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "ProofIndexCert: Proof-Carrying Modulo-Rewrite & Binder-Permutation Theorem Equivalence Hashing, Rewrite-Driven SMT-LIB Compilation & Dependency-Aware Formal Repository Alignment Certifier"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all four ProofIndexCert
+    theorem families (PI1-PI4 and refuted failure modes BUG1a-BUG4, 63 positive theorems across
+    6 modules, 26 audited headline theorems in lean/Challenge.lean, 10 failing negative controls
+    in lean/neg/): De Bruijn alpha-normalization and closed-term environment independence (IR),
+    confluent modulo-rewrite and FV(B)-guarded dependent-safe binder-permutation canonical
+    hashing with refutations of illegal dependent swaps and non-commutative merges (PI1, BUG1a,
+    BUG1b), Smtlink-3 rewrite-driven typed SMT-LIB lowering with explicit Nat truncation, UInt32
+    wraparound, and division-by-zero guards (PI2, BUG2a, BUG2b, BUG2c), FormalWeaver strict
+    topological DAG acyclicity, frozen-upstream preservation, and canonical PI1 spec-hash
+    semantic alignment separating compilation from alignment (PI3, BUG3a, BUG3b), mandatory
+    SAT(H) anti-vacuity inhabitation excluding vacuous proofs of False (PI4, BUG4), and
+    executable 3-way golden-vector emission (EmitGoldenVectors.lean). Audited in lean/Challenge.lean
+    with exact #guard_msgs axiom pinning (16 zero-axiom, 6 propext-only, 1 [propext, Quot.sound],
+    3 [propext, Classical.choice, Quot.sound]; 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool,
+    0 bv_decide, 0 grind).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68V20"
+    - "68N30"
+
+sources:
+  - title: "ProofIndexCert: Proof-Carrying Modulo-Rewrite & Binder-Permutation Theorem Equivalence Hashing, Rewrite-Driven SMT-LIB Compilation & Dependency-Aware Formal Repository Alignment Certifier"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://github.com/inSeas0n/proofindexcert-frontier"
+    type: "software"
+    location: "lean/ProofIndexCert/*.lean (Laws PI1-PI4 and Refutations BUG1a-BUG4)"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "participated"
+    note: "Standalone Pure-Init Lean 4.37.0 proof tower paired with Z3 symbolic verifier and C++20/AVX-512 native kernel."
+  - title: "Hashing Theorems Modulo Rewrites and Binder Permutation Enables Equivalence Search over 200k Mathlib Theorems"
+    authors:
+      - "Samuel Leßmann"
+      - "Simon Henniger"
+      - "Gabriel Poesia"
+      - "Nada Amin"
+    id: "https://arxiv.org/abs/2611.29603"
+    type: "preprint"
+    relationship: "background"
+  - title: "Smtlink 3: Rewrite-driven Compilation to SMT-LIB"
+    authors:
+      - "Christopher K. Chen"
+      - "Mark R. Greenstreet"
+      - "Margo I. Seltzer"
+    id: "https://arxiv.org/abs/2612.05749"
+    type: "preprint"
+    relationship: "background"
+  - title: "FormalWeaver: Dependency-Aware Translation of Formal Repositories at Scale"
+    authors:
+      - "Hantao Lou"
+      - "Alok Singh"
+    id: "https://arxiv.org/abs/2611.40218"
+    type: "preprint"
+    relationship: "background"
+  - title: "Navier-Stokes Lost in Translation"
+    authors:
+      - "Hansen et al."
+    id: "https://arxiv.org/abs/2610.08144"
+    type: "preprint"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json verification convention; mathematically independent formal
+      indexing, SMT lowering, and repository alignment tower in Pure-Init Lean 4.37.0 with
+      zero Mathlib.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs exact axiom pinning, 10/10 failing negative controls, EmitGoldenVectors.lean 3-way parity, Z3 anti-vacuity checks, and 5-kernel Palomar replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, golden vectors, and external kernel replays were independently
+    machine-checked. Independent research by Jordan D. Endres; not affiliated with, endorsed by,
+    sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or
+    Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 6 core Pure-Init Lean 4.37.0 proof modules (ThmExprIR, RewriteHash, SmtRewriteLower,
+    RepoDAGAlignment, AntiVacuityGuard, GoldenAndChallenge), ProofIndexCert.lean umbrella,
+    VerifyAxioms.lean, EmitGoldenVectors.lean, and Challenge.lean (63 positive theorems, 0 sorry,
+    0 Mathlib), plus 10 failing negative controls in lean/neg/. Challenge.lean audits 26 headline
+    theorems (16 zero-axiom, 6 propext-only, 1 [propext, Quot.sound], 3 [propext, Classical.choice,
+    Quot.sound]; 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool, 0 bv_decide, 0 grind).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "lake -d lean build && lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean"
+  main_results:
+    - declaration: "ProofIndexCert.IR.toDeBruijn_alpha_invariance_refl"
+      file: "lean/ProofIndexCert/ThmExprIR.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.IR.depFamily_freeVar_iff"
+      file: "lean/ProofIndexCert/ThmExprIR.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.IR.nonDep_sort_no_freeVar"
+      file: "lean/ProofIndexCert/ThmExprIR.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.IR.wellScoped_closed_eval_indep"
+      file: "lean/ProofIndexCert/ThmExprIR.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.curry_equiv_prop"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.evalProp_curry_iff"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.evalProp_comm_ops_iff"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.canonicalize_sound_prop"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.canon_hash_invariance_curry_example"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.canon_hash_invariance_indep_binders"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.bug1a_dependent_binder_swap_refuted"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.bug1b_noncomm_imp_refuted"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RewriteHash.bug1b_noncomm_sub_refuted"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.SmtRewriteLower.nat_sub_lower_exact"
+      file: "lean/ProofIndexCert/SmtRewriteLower.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.SmtRewriteLower.nat_sub_add_cancel_guarded"
+      file: "lean/ProofIndexCert/SmtRewriteLower.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.SmtRewriteLower.uint32_add_lower_exact"
+      file: "lean/ProofIndexCert/SmtRewriteLower.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.SmtRewriteLower.smtlink_refutation_soundness"
+      file: "lean/ProofIndexCert/SmtRewriteLower.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.SmtRewriteLower.bug2a_dropped_nat_truncation_counterexample"
+      file: "lean/ProofIndexCert/SmtRewriteLower.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.SmtRewriteLower.bug2b_dropped_uint32_wraparound_counterexample"
+      file: "lean/ProofIndexCert/SmtRewriteLower.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RepoDAGAlignment.strictTopoOrder_acyclic"
+      file: "lean/ProofIndexCert/RepoDAGAlignment.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RepoDAGAlignment.frozen_upstream_preservation"
+      file: "lean/ProofIndexCert/RepoDAGAlignment.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RepoDAGAlignment.bug3a_spec_weakening_false_imp_refuted"
+      file: "lean/ProofIndexCert/RepoDAGAlignment.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.RepoDAGAlignment.bug3b_upstream_hash_drift_refuted"
+      file: "lean/ProofIndexCert/RepoDAGAlignment.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.AntiVacuityGuard.certified_verdict_excludes_false"
+      file: "lean/ProofIndexCert/AntiVacuityGuard.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.AntiVacuityGuard.bug4_contradictory_hyp_unsat"
+      file: "lean/ProofIndexCert/AntiVacuityGuard.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ProofIndexCert.Golden.golden_all_pair_cases_verified"
+      file: "lean/ProofIndexCert/GoldenAndChallenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 26 audited headline theorems in lean/Challenge.lean (and 63 positive theorems across
+    lean/ProofIndexCert/) are 100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide,
+    0 Lean.ofReduceBool, 0 bv_decide, 0 grind). Constructive core theorems (SmtRewriteLower,
+    RepoDAGAlignment, AntiVacuityGuard, and structural IR/BUG refutations) use 0 Classical.choice.
+    Z3 SMT anti-vacuity/refutation checks, C++20/AVX-512 200k-theorem microbenchmarks, read-only
+    Channel-1 ecosystem audits, and 12/12 red-team suites are verified separately in Python/C++
+    with 3-way golden-vector parity (EmitGoldenVectors.lean) and are not claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (-D warningAsError=true
+    -D warn.sorry=true -D linter.unusedSimpArgs=true -D linter.unusedVariables=true), exact
+    Challenge.lean #guard_msgs axiom pinning, 10/10 failing negative controls (lean/neg/),
+    EmitGoldenVectors.lean 3-way parity, Z3 symbolic suite, full CPU-only pytest/ruff/ty suite
+    (0 B GPU), and agy-verify --paranoid --palomar-ready 5-kernel replay.
+
+alignment:
+  namespace: "ProofIndexCert"
+  statements:
+    - source: "Law PI1 (Modulo-Rewrite & Dependent-Safe Binder Canonical Hashing, arXiv:2611.29603)"
+      lean: "ProofIndexCert.RewriteHash.{canonicalize_sound_prop,canon_hash_invariance_curry_example,canon_hash_invariance_indep_binders,bug1a_dependent_binder_swap_refuted,bug1b_noncomm_imp_refuted,bug1b_noncomm_sub_refuted}"
+      file: "lean/ProofIndexCert/RewriteHash.lean"
+      status: "Proved"
+    - source: "Law PI2 (Smtlink-3 Rewrite-Driven Typed SMT-LIB Lowering, arXiv:2612.05749)"
+      lean: "ProofIndexCert.SmtRewriteLower.{nat_sub_lower_exact,nat_sub_add_cancel_guarded,uint32_add_lower_exact,smtlink_refutation_soundness,bug2a_dropped_nat_truncation_counterexample,bug2b_dropped_uint32_wraparound_counterexample}"
+      file: "lean/ProofIndexCert/SmtRewriteLower.lean"
+      status: "Proved"
+    - source: "Law PI3 (FormalWeaver Frozen-Upstream DAG & Spec-Hash Alignment, arXiv:2611.40218)"
+      lean: "ProofIndexCert.RepoDAGAlignment.{strictTopoOrder_acyclic,frozen_upstream_preservation,bug3a_spec_weakening_false_imp_refuted,bug3b_upstream_hash_drift_refuted}"
+      file: "lean/ProofIndexCert/RepoDAGAlignment.lean"
+      status: "Proved"
+    - source: "Law PI4 (Mandatory SAT(H) Anti-Vacuity Inhabitation & 3-Way Parity, arXiv:2610.08144)"
+      lean: "ProofIndexCert.AntiVacuityGuard.{certified_verdict_excludes_false,bug4_contradictory_hyp_unsat}"
+      file: "lean/ProofIndexCert/AntiVacuityGuard.lean"
+      status: "Proved"

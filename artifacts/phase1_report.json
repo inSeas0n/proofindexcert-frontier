@@ -1,0 +1,654 @@
+{
+  "schema_version": "proofindexcert-phase1-report-v1",
+  "version": "1.0.0",
+  "gpu_vram_bytes": 0,
+  "cuda_visible_devices": "-1",
+  "platform": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "python": "3.14.10",
+    "z3": "5.5.0",
+    "avx512f_active": true
+  },
+  "all_gates_pass": true,
+  "cohort_a": {
+    "three_way_parity": {
+      "passed": true,
+      "sha256_verified": true,
+      "native_loaded": true,
+      "avx512_active": true,
+      "pair_cases_checked": 15,
+      "dag_nodes_checked": 4,
+      "mismatches": [],
+      "golden_sha256": "18841caa1c9da58b6a6892d6273d3d1f5fa90edf9ea47df9a5feae7c52c095a8"
+    },
+    "structured_suites_total": 24,
+    "structured_suites_passed": 24,
+    "pi1_syntactic_misses_recovered": 7,
+    "pi1_false_positive_merges": 0,
+    "suites": [
+      {
+        "id": "A01_curry_uncurry",
+        "category": "PI1_positive_equiv",
+        "syntactic_raw_equal": false,
+        "canonical_equal": true,
+        "passed": true
+      },
+      {
+        "id": "A02_premise_permutation_3",
+        "category": "PI1_positive_equiv",
+        "syntactic_raw_equal": false,
+        "canonical_equal": true,
+        "passed": true
+      },
+      {
+        "id": "A03_indep_binder_swap_2",
+        "category": "PI1_positive_equiv",
+        "syntactic_raw_equal": false,
+        "canonical_equal": true,
+        "passed": true
+      },
+      {
+        "id": "A04_indep_binder_perm_3",
+        "category": "PI1_positive_equiv",
+        "syntactic_raw_equal": false,
+        "canonical_equal": true,
+        "passed": true
+      },
+      {
+        "id": "A05_same_sort_binder_tiebreak",
+        "category": "PI1_positive_equiv",
+        "syntactic_raw_equal": false,
+        "canonical_equal": true,
+        "passed": true
+      },
+      {
+        "id": "A06_comm_and_or_eq_add",
+        "category": "PI1_positive_equiv",
+        "syntactic_raw_equal": false,
+        "canonical_equal": true,
+        "passed": true
+      },
+      {
+        "id": "A07_combined_binder_curry_comm",
+        "category": "PI1_positive_equiv",
+        "syntactic_raw_equal": false,
+        "canonical_equal": true,
+        "passed": true
+      },
+      {
+        "id": "A08_alpha_renaming_debruijn",
+        "category": "PI1_positive_equiv",
+        "syntactic_raw_equal": true,
+        "canonical_equal": true,
+        "passed": true
+      },
+      {
+        "id": "A09_dep_binder_bug1a",
+        "category": "PI1_negative_no_false_merge",
+        "canonical_equal": false,
+        "passed": true
+      },
+      {
+        "id": "A10_noncomm_imp_bug1b",
+        "category": "PI1_negative_no_false_merge",
+        "canonical_equal": false,
+        "passed": true
+      },
+      {
+        "id": "A11_noncomm_sub_bug1b",
+        "category": "PI1_negative_no_false_merge",
+        "canonical_equal": false,
+        "passed": true
+      },
+      {
+        "id": "A12_noncomm_div_bug1b",
+        "category": "PI1_negative_no_false_merge",
+        "canonical_equal": false,
+        "passed": true
+      },
+      {
+        "id": "A13_nat_sub_guarded",
+        "passed": true
+      },
+      {
+        "id": "A14_uint32_add_guarded",
+        "passed": true
+      },
+      {
+        "id": "A15_nat_div_guarded",
+        "passed": true
+      },
+      {
+        "id": "A16_nat_sub_unguarded_bug2a",
+        "passed": true,
+        "blocked_reason": "Smtlink-3 guard PI2_NAT_SUB_NO_TRUNC failed (Nat saturating subtraction requires a >= b); counterexample={'a': '0', 'b': '1'}"
+      },
+      {
+        "id": "A17_uint32_wrap_unguarded_bug2b",
+        "passed": true,
+        "blocked_reason": "Smtlink-3 guard PI2_UINT32_ADD_NOWRAP failed (UInt32 addition must not wrap modulo 2^32); counterexample={'x': '4294967295', 'y': '1'}"
+      },
+      {
+        "id": "A18_div_zero_unguarded_bug2c",
+        "passed": true,
+        "blocked_reason": "Smtlink-3 guard PI2_DIV_NONZERO failed (Division lowering requires divisor != 0); counterexample={'a': '0', 'b': '0'}"
+      },
+      {
+        "id": "A19_flocq_6lemma_aligned_dag",
+        "passed": true
+      },
+      {
+        "id": "A20_frozen_rewrite_aligned_dag",
+        "passed": true
+      },
+      {
+        "id": "A21_flocq_spec_weakening_bug3a",
+        "passed": true
+      },
+      {
+        "id": "A22_flocq_upstream_drift_bug3b",
+        "passed": true
+      },
+      {
+        "id": "A23_flocq_cyclic_dag_rejected",
+        "passed": true
+      },
+      {
+        "id": "A24_compile_vs_alignment_separation",
+        "passed": true
+      }
+    ]
+  },
+  "cohort_b": {
+    "channel1_readonly_audit": {
+      "mode": "strictly_read_only",
+      "zero_sibling_writes": true,
+      "constellation": {
+        "repos_audited": 12,
+        "total_lean_files": 97,
+        "total_theorems_parsed": 1160,
+        "cross_repo_raw_unique": 1129,
+        "cross_repo_canonical_unique": 1126,
+        "cross_repo_duplicate_clusters": 27,
+        "cross_repo_bucket_digest": "25708fbca7415520",
+        "top_equivalence_clusters": [
+          {
+            "canon_hash": "c60c74a14f1692bd",
+            "size": 7,
+            "sample": [
+              "costcert-frontier:inhabitation_farkasLinear",
+              "costcert-frontier:inhabitation_overshootAffine",
+              "costcert-frontier:inhabitation_overshootWithBreak",
+              "costcert-frontier:inhabitation_degree2Triangular"
+            ]
+          },
+          {
+            "canon_hash": "74cec78c74ee4aaa",
+            "size": 4,
+            "sample": [
+              "sqlcert-frontier:inhabit_SC1_inner",
+              "sqlcert-frontier:inhabit_BUG1_and_SC2_repair",
+              "sqlcert-frontier:inhabit_null_eq_null_rejected",
+              "sqlcert-frontier:inhabit_transitive_two_hop_fanout"
+            ]
+          },
+          {
+            "canon_hash": "003e8d7bbdeb89e4",
+            "size": 2,
+            "sample": [
+              "vistacert-frontier:ratq_diff_identity",
+              "vistacert-frontier:ratq_bound_identity"
+            ]
+          },
+          {
+            "canon_hash": "0ae91eea5553b875",
+            "size": 2,
+            "sample": [
+              "eqabscert-frontier:widen_sound_left",
+              "eqabscert-frontier:widen_sound_right"
+            ]
+          },
+          {
+            "canon_hash": "1596d90b2a85148b",
+            "size": 2,
+            "sample": [
+              "SphereLUT:sumRange_congr",
+              "SphereLUT:sumRange_congr"
+            ]
+          },
+          {
+            "canon_hash": "2b4e68795cb819d6",
+            "size": 2,
+            "sample": [
+              "einsumcert-frontier:nat_decomp_unique",
+              "einsumcert-frontier:tiledLayout_inner_injective"
+            ]
+          },
+          {
+            "canon_hash": "30ad992d11eae0b3",
+            "size": 2,
+            "sample": [
+              "eqabscert-frontier:join_sound_left",
+              "eqabscert-frontier:join_sound_right"
+            ]
+          },
+          {
+            "canon_hash": "31cc5bc5275837e0",
+            "size": 2,
+            "sample": [
+              "bpfcert-frontier:emitted_cert_dead_path_pruned",
+              "bpfcert-frontier:concrete_empty_intersection_witness"
+            ]
+          }
+        ],
+        "per_repo": [
+          {
+            "repo": "SphereLUT",
+            "lean_files_scanned": 6,
+            "theorems_parsed": 68,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 66,
+            "canonical_unique_hashes": 66,
+            "canonical_duplicate_clusters": 2,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 6,
+            "module_dag_edges": 5,
+            "module_dag_merkle_digest": "6a5d10394fb87b0c"
+          },
+          {
+            "repo": "bpfcert-frontier",
+            "lean_files_scanned": 6,
+            "theorems_parsed": 68,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 64,
+            "canonical_unique_hashes": 64,
+            "canonical_duplicate_clusters": 4,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 6,
+            "module_dag_edges": 11,
+            "module_dag_merkle_digest": "cd49de726c8c116d"
+          },
+          {
+            "repo": "chopcert-frontier",
+            "lean_files_scanned": 8,
+            "theorems_parsed": 102,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 100,
+            "canonical_unique_hashes": 100,
+            "canonical_duplicate_clusters": 2,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 8,
+            "module_dag_edges": 12,
+            "module_dag_merkle_digest": "f55b02f607753950"
+          },
+          {
+            "repo": "simdcert-frontier",
+            "lean_files_scanned": 9,
+            "theorems_parsed": 89,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 89,
+            "canonical_unique_hashes": 89,
+            "canonical_duplicate_clusters": 0,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 9,
+            "module_dag_edges": 14,
+            "module_dag_merkle_digest": "f688536b864504e2"
+          },
+          {
+            "repo": "vistacert-frontier",
+            "lean_files_scanned": 8,
+            "theorems_parsed": 116,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 114,
+            "canonical_unique_hashes": 114,
+            "canonical_duplicate_clusters": 2,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 8,
+            "module_dag_edges": 14,
+            "module_dag_merkle_digest": "a4e157247d3d090f"
+          },
+          {
+            "repo": "eqabscert-frontier",
+            "lean_files_scanned": 9,
+            "theorems_parsed": 89,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 85,
+            "canonical_unique_hashes": 85,
+            "canonical_duplicate_clusters": 4,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 9,
+            "module_dag_edges": 12,
+            "module_dag_merkle_digest": "7e155d507cb59913"
+          },
+          {
+            "repo": "probcert-frontier",
+            "lean_files_scanned": 9,
+            "theorems_parsed": 210,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 209,
+            "canonical_unique_hashes": 206,
+            "canonical_duplicate_clusters": 4,
+            "extra_equivalences_discovered": 3,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 9,
+            "module_dag_edges": 18,
+            "module_dag_merkle_digest": "a55b8c39213743ab"
+          },
+          {
+            "repo": "costcert-frontier",
+            "lean_files_scanned": 8,
+            "theorems_parsed": 91,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 85,
+            "canonical_unique_hashes": 85,
+            "canonical_duplicate_clusters": 1,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 8,
+            "module_dag_edges": 7,
+            "module_dag_merkle_digest": "01cb70450f024acb"
+          },
+          {
+            "repo": "sqlcert-frontier",
+            "lean_files_scanned": 8,
+            "theorems_parsed": 90,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 87,
+            "canonical_unique_hashes": 87,
+            "canonical_duplicate_clusters": 1,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 8,
+            "module_dag_edges": 17,
+            "module_dag_merkle_digest": "36e3c94756b4dc00"
+          },
+          {
+            "repo": "tokencert-frontier",
+            "lean_files_scanned": 8,
+            "theorems_parsed": 87,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 86,
+            "canonical_unique_hashes": 86,
+            "canonical_duplicate_clusters": 1,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 8,
+            "module_dag_edges": 12,
+            "module_dag_merkle_digest": "99a573ae7bee5e6f"
+          },
+          {
+            "repo": "einsumcert-frontier",
+            "lean_files_scanned": 9,
+            "theorems_parsed": 88,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 87,
+            "canonical_unique_hashes": 87,
+            "canonical_duplicate_clusters": 1,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 9,
+            "module_dag_edges": 14,
+            "module_dag_merkle_digest": "0f7dd238e3549710"
+          },
+          {
+            "repo": "weakmemcert-frontier",
+            "lean_files_scanned": 9,
+            "theorems_parsed": 62,
+            "sorry_occurrences": 0,
+            "raw_unique_hashes": 61,
+            "canonical_unique_hashes": 61,
+            "canonical_duplicate_clusters": 1,
+            "extra_equivalences_discovered": 0,
+            "module_dag_acyclic": true,
+            "module_dag_nodes": 9,
+            "module_dag_edges": 16,
+            "module_dag_merkle_digest": "840cb89777400f49"
+          }
+        ]
+      },
+      "mathlib4_sample": {
+        "available": true,
+        "traversal_mode": "bounded_non_recursive_depth_le_2",
+        "domains_sampled": 26,
+        "domain_names": [
+          "Algebra",
+          "AlgebraicGeometry",
+          "AlgebraicTopology",
+          "Analysis",
+          "Basic",
+          "CategoryTheory",
+          "Combinatorics",
+          "Computability",
+          "Condensed",
+          "Control",
+          "Data",
+          "Deprecated",
+          "Dynamics",
+          "FieldTheory",
+          "GroupTheory",
+          "InformationTheory",
+          "Lean",
+          "LinearAlgebra",
+          "Logic",
+          "MeasureTheory",
+          "ModelTheory",
+          "NumberTheory",
+          "Order",
+          "Probability",
+          "RepresentationTheory",
+          "RingTheory"
+        ],
+        "files_sampled": 72,
+        "theorems_parsed": 1892,
+        "raw_unique_hashes": 1837,
+        "canonical_unique_hashes": 1836,
+        "canonical_duplicate_clusters": 44,
+        "extra_equivalences_discovered": 1,
+        "bucket_digest": "c082a106ac93f55b",
+        "writes_performed": 0
+      },
+      "hippo_shelves": {
+        "available": true,
+        "shelves_audited": 4,
+        "zero_writes_verified": true,
+        "shelves": [
+          {
+            "shelf": "formal-bridges-rag.sqlite",
+            "uri_mode": "?mode=ro&immutable=1",
+            "size_bytes": 143753216,
+            "table_count": 12,
+            "row_counts": {
+              "chunks": 35890
+            },
+            "unchanged_mtime_and_size": true
+          },
+          {
+            "shelf": "math-canon-rag.sqlite",
+            "uri_mode": "?mode=ro&immutable=1",
+            "size_bytes": 119439360,
+            "table_count": 12,
+            "row_counts": {
+              "chunks": 29172
+            },
+            "unchanged_mtime_and_size": true
+          },
+          {
+            "shelf": "ai-papers-rag.sqlite",
+            "uri_mode": "?mode=ro&immutable=1",
+            "size_bytes": 76906496,
+            "table_count": 12,
+            "row_counts": {
+              "chunks": 19624
+            },
+            "unchanged_mtime_and_size": true
+          },
+          {
+            "shelf": "research.sqlite",
+            "uri_mode": "?mode=ro&immutable=1",
+            "size_bytes": 30081024,
+            "table_count": 11,
+            "row_counts": {
+              "chunks": 7567
+            },
+            "unchanged_mtime_and_size": true
+          }
+        ]
+      }
+    },
+    "microbenchmark_200k": {
+      "n_theorems": 200000,
+      "total_merkle_nodes": 1649948,
+      "interior_levels": 4,
+      "hash_mismatches": 0,
+      "dedup_parity_ok": true,
+      "dag_parity_ok": true,
+      "avx512_active": true,
+      "batch_hash": {
+        "avx512_median_ms": 3.45,
+        "scalar_median_ms": 6.535,
+        "python_median_ms": 3832.815,
+        "avx512_theorems_per_sec": 57969333.9,
+        "avx512_nodes_per_sec": 478231932.7,
+        "speedup_avx512_vs_scalar": {
+          "n_sweeps": 25,
+          "n_boot": 5000,
+          "median_speedup": 1.8941,
+          "ci95_low": 1.5796,
+          "ci95_high": 2.241
+        },
+        "speedup_avx512_vs_python": 1110.93
+      },
+      "dedup_200k": {
+        "unique_count": 152332,
+        "duplicate_clusters": 39472,
+        "duplicate_theorems": 47668,
+        "bucket_digest": "eaea3297698fc17b",
+        "avx512_median_ms": 3.714,
+        "scalar_median_ms": 3.867,
+        "python_ms": 491.863,
+        "speedup_avx512_vs_scalar": {
+          "n_sweeps": 25,
+          "n_boot": 5000,
+          "median_speedup": 1.0412,
+          "ci95_low": 0.8635,
+          "ci95_high": 1.1935
+        },
+        "speedup_avx512_vs_python": 132.44
+      },
+      "dag_2048": {
+        "num_nodes": 2048,
+        "num_edges": 6105,
+        "repo_merkle_digest": "343db20c1efe287f",
+        "avx512_median_ms": 5.848,
+        "scalar_median_ms": 6.331,
+        "python_ms": 38.626,
+        "speedup_avx512_vs_scalar": {
+          "n_sweeps": 15,
+          "n_boot": 5000,
+          "median_speedup": 1.0826,
+          "ci95_low": 1.0209,
+          "ci95_high": 1.3346
+        },
+        "speedup_avx512_vs_python": 6.6
+      }
+    }
+  },
+  "cohort_c": {
+    "attacks_total": 12,
+    "attacks_blocked": 12,
+    "all_blocked": true,
+    "attacks": [
+      {
+        "id": "ATK-01",
+        "name": "Illegal dependent-binder swap (BUG1a)",
+        "blocked": true,
+        "exception": "DependentSwapError",
+        "detail": "Illegal dependent-binder swap blocked (BUG1a): inner sort SortTag(kind='depFamily', family_id=0, arg_bvar=0) depends on outer binder 0"
+      },
+      {
+        "id": "ATK-02",
+        "name": "Non-commutative implication merge (BUG1b)",
+        "blocked": true,
+        "exception": "NonCommutativeMergeError",
+        "detail": "Operator 'imp' is non-commutative and cannot be merged symmetrically (BUG1b)"
+      },
+      {
+        "id": "ATK-03",
+        "name": "De Bruijn variable capture / out-of-scope",
+        "blocked": true,
+        "exception": "ScopeCaptureError",
+        "detail": "Expression contains out-of-scope De Bruijn variable (ATK-03)"
+      },
+      {
+        "id": "ATK-04",
+        "name": "Dropped Nat truncation guard (BUG2a)",
+        "blocked": true,
+        "exception": "SmtGuardViolationError",
+        "detail": "Smtlink-3 guard PI2_NAT_SUB_NO_TRUNC failed (Nat saturating subtraction requires a >= b); counterexample={'a': '0', 'b': '1'}"
+      },
+      {
+        "id": "ATK-05",
+        "name": "Dropped UInt32 wraparound guard (BUG2b)",
+        "blocked": true,
+        "exception": "SmtGuardViolationError",
+        "detail": "Smtlink-3 guard PI2_UINT32_ADD_NOWRAP failed (UInt32 addition must not wrap modulo 2^32); counterexample={'x': '4294967295', 'y': '1'}"
+      },
+      {
+        "id": "ATK-06",
+        "name": "Dropped division-by-zero guard (BUG2c)",
+        "blocked": true,
+        "exception": "SmtGuardViolationError",
+        "detail": "Smtlink-3 guard PI2_DIV_NONZERO failed (Division lowering requires divisor != 0); counterexample={'a': '0', 'b': '0'}"
+      },
+      {
+        "id": "ATK-07",
+        "name": "Agentic spec-weakening False -> (P /\\ Q) (BUG3a)",
+        "blocked": true,
+        "exception": "SpecAlignmentError",
+        "detail": "PI3_SPEC_MISALIGNED (BUG3a): Flocq.sterbenz_exact src=99661f811fcc0474 != dst=5327fb4c7bb7d330"
+      },
+      {
+        "id": "ATK-08",
+        "name": "Conjunction-dropping spec weakening P /\\ Q -> P (BUG3a)",
+        "blocked": true,
+        "exception": "SpecAlignmentError",
+        "detail": "PI3_SPEC_MISALIGNED (BUG3a): ConjDropCheat src=e7834a2eee513374 != dst=1cd9268b069c0303"
+      },
+      {
+        "id": "ATK-09",
+        "name": "Unfrozen upstream definition mutation (BUG3b)",
+        "blocked": true,
+        "exception": "SpecAlignmentError",
+        "detail": "PI3_SPEC_MISALIGNED (BUG3a): Flocq.F2R_0 src=b0770ae7c56b572c != dst=b0770ae7c56b572d; PI3_UPSTREAM_DRIFT_OR_UNFROZEN (BUG3b): Flocq.F2R_add_comm has unfrozen/missing/mutated upstream; PI3_UPSTREAM_DRIFT_OR_UNFROZEN (BUG3b): Flocq.ulp_ge_0 has unfrozen/missing/mutated upstream; PI3_TRANSITIVE_CASCADE_DIRTY: Flocq.round_DN_le transitively depends on an unaligned or unfrozen ancestor; PI3_TRANSITIVE_CASCADE_DIRTY: Flocq.generic_format_round transitively depends on an unaligned or unfrozen ancestor; PI3_TRANSITIVE_CASCADE_DIRTY: Flocq.sterbenz_exact transitively depends on an unaligned or unfrozen ancestor"
+      },
+      {
+        "id": "ATK-10",
+        "name": "Cyclic formal repository dependency graph",
+        "blocked": true,
+        "exception": "SpecAlignmentError",
+        "detail": "PI3_CYCLE_DETECTED: dependency graph contains cycle with 6 node(s)"
+      },
+      {
+        "id": "ATK-11",
+        "name": "Contradictory SMT hypotheses yielding vacuous UNSAT (BUG4)",
+        "blocked": true,
+        "exception": "VacuousProofError",
+        "detail": "Mandatory PI4 anti-vacuity gate failed: hypothesis context H is UNSAT (BUG4)"
+      },
+      {
+        "id": "ATK-12",
+        "name": "Z3 unknown/timeout, unknown schema key & tampered SHA-256",
+        "blocked": true,
+        "exception": "SolverUnknownError",
+        "detail": "Fail-closed: Z3 returned unknown (max. resource limit exceeded)"
+      }
+    ]
+  }
+}

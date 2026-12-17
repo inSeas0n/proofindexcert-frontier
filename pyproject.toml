@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "proofindexcert"
+version = "1.0.0"
+description = "Proof-Carrying Modulo-Rewrite & Binder-Permutation Theorem Equivalence Hashing, Rewrite-Driven SMT-LIB Compilation & Dependency-Aware Formal Repository Alignment Certifier"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" }
+]
+keywords = [
+  "theorem-proving",
+  "lean4",
+  "smt-lib",
+  "z3",
+  "formal-verification",
+  "avx-512",
+  "binder-permutation",
+  "merkle-dag"
+]
+dependencies = [
+  "z3-solver>=4.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.8.0",
+  "ty>=0.0.1a1",
+]
+
+[project.scripts]
+proofindexcert = "proofindexcert.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/proofindexcert"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = ["-v"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.ty.environment]
+python-version = "3.12"

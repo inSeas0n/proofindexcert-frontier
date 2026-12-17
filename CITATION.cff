@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use ProofIndexCert or its Lean 4.37.0 proofs/golden vectors, please cite this work."
+title: "ProofIndexCert: Proof-Carrying Modulo-Rewrite & Binder-Permutation Theorem Equivalence Hashing, Rewrite-Driven SMT-LIB Compilation & Dependency-Aware Formal Repository Alignment Certifier"
+version: "1.0.0"
+date-released: "2026-12-17"
+type: software
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    email: "jdendres93@gmail.com"
+url: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/proofindexcert-frontier"
+license:
+  - MIT
+  - CC0-1.0
+keywords:
+  - formal-verification
+  - lean4
+  - theorem-hashing
+  - binder-permutation
+  - smt-lib
+  - z3
+  - merkle-dag
+  - avx-512
+  - proof-carrying-code
+  - anti-vacuity

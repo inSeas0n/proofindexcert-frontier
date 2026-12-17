@@ -1,0 +1,66 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "ProofIndexCert",
+  "theorem_names": [
+    "ProofIndexCert.IR.toDeBruijn_alpha_invariance_refl",
+    "ProofIndexCert.IR.depFamily_freeVar_iff",
+    "ProofIndexCert.IR.nonDep_sort_no_freeVar",
+    "ProofIndexCert.IR.wellScoped_closed_eval_indep",
+    "ProofIndexCert.RewriteHash.curry_equiv_prop",
+    "ProofIndexCert.RewriteHash.evalProp_curry_iff",
+    "ProofIndexCert.RewriteHash.evalProp_comm_ops_iff",
+    "ProofIndexCert.RewriteHash.canonicalize_sound_prop",
+    "ProofIndexCert.RewriteHash.canon_hash_invariance_curry_example",
+    "ProofIndexCert.RewriteHash.canon_hash_invariance_indep_binders",
+    "ProofIndexCert.RewriteHash.bug1a_dependent_binder_swap_refuted",
+    "ProofIndexCert.RewriteHash.bug1b_noncomm_imp_refuted",
+    "ProofIndexCert.RewriteHash.bug1b_noncomm_sub_refuted",
+    "ProofIndexCert.SmtRewriteLower.nat_sub_lower_exact",
+    "ProofIndexCert.SmtRewriteLower.nat_sub_add_cancel_guarded",
+    "ProofIndexCert.SmtRewriteLower.uint32_add_lower_exact",
+    "ProofIndexCert.SmtRewriteLower.smtlink_refutation_soundness",
+    "ProofIndexCert.SmtRewriteLower.bug2a_dropped_nat_truncation_counterexample",
+    "ProofIndexCert.SmtRewriteLower.bug2b_dropped_uint32_wraparound_counterexample",
+    "ProofIndexCert.RepoDAGAlignment.strictTopoOrder_acyclic",
+    "ProofIndexCert.RepoDAGAlignment.frozen_upstream_preservation",
+    "ProofIndexCert.RepoDAGAlignment.bug3a_spec_weakening_false_imp_refuted",
+    "ProofIndexCert.RepoDAGAlignment.bug3b_upstream_hash_drift_refuted",
+    "ProofIndexCert.AntiVacuityGuard.certified_verdict_excludes_false",
+    "ProofIndexCert.AntiVacuityGuard.bug4_contradictory_hyp_unsat",
+    "ProofIndexCert.Golden.golden_all_pair_cases_verified"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "55e55693c73c03875a7a35630eb37e9a29376079bb1e8d7574419a5c43ddfb09",
+  "file_sha256": {
+    "lean/Challenge.lean": "a2746debac534f6f36005b33055abd555378d4e8319480a952374f514306a441",
+    "lean/ProofIndexCert.lean": "e707e7cfe46182da11f89ec977c1bc85b042b0e16f01f542e0270c59e990fd86",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "5c5a390cd91dbf21287a2aa52c2aeb309d4eef5b3c630d4a7f7cfc9cd4e4c92b",
+    "lean/lake-manifest.json": "26d9168573d816647835f4b620fc50b047d2b392066164fbfde2db2214a301f7"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 26,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool, 0 bv_decide, 0 grind; 16 zero-axiom, 6 propext-only, 1 [propext, Quot.sound], 3 [propext, Classical.choice, Quot.sound]).",
+    "verify_command": "agy-verify publish-audit --check-staging-meta --repo proofindexcert-frontier --paranoid --palomar-ready --pretty"
+  }
+}

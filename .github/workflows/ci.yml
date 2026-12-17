@@ -1,0 +1,53 @@
+name: ProofIndexCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.37.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Sequential Lean 4.37.0 build, VerifyAxioms, EmitGoldenVectors & 10/10 neg controls
+        run: |
+          lake -d lean build
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
+          for f in lean/neg/neg_*.lean; do
+            echo "Checking negative control $f"
+            if (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true "../$f"); then
+              echo "ERROR: negative control $f unexpectedly passed!"
+              exit 1
+            fi
+          done
+
+      - name: Build native C++20 shared library
+        run: |
+          mkdir -p artifacts/build
+          g++ -O2 -std=c++20 -ffp-contract=off -fPIC -shared -Wall -Wextra \
+            csrc/proofindexcert_avx512.cpp -o artifacts/build/proofindexcert_avx512.so
+
+      - name: Set up uv & Python environment
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync dependencies
+        run: uv sync --extra dev
+
+      - name: Run Z3 symbolic proofs, 3-way verifier, pytest, ruff, ty
+        run: |
+          uv run --no-sync python proofs/symbolic/verify_proofindexcert_z3.py
+          uv run --no-sync proofindexcert verify-golden --require-native
+          uv run --no-sync python -m pytest -v
+          uv run --no-sync ruff check .
+          uv run --no-sync ty check

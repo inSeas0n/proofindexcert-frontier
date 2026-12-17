@@ -1,0 +1,15 @@
+name = "ProofIndexCert"
+version = "1.0.0"
+defaultTargets = ["ProofIndexCert", "Challenge"]
+
+[leanOptions]
+warningAsError = true
+warn.sorry = true
+linter.unusedSimpArgs = true
+linter.unusedVariables = true
+
+[[lean_lib]]
+name = "ProofIndexCert"
+
+[[lean_lib]]
+name = "Challenge"
