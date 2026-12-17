@@ -9,7 +9,7 @@
 <p align="center">
   <a href="lean/VerifyAxioms.lean"><img src="https://img.shields.io/badge/Lean_4.37.0-83_Theorems_%C2%B7_0_Mathlib-1a73e8?style=flat-square" alt="Lean 4.37.0"></a>
   <a href="formalization.yaml"><img src="https://img.shields.io/badge/Kernels-5%2F5_Paranoid_%2B_Palomar-188038?style=flat-square" alt="5-Kernel Audit"></a>
-  <a href="artifacts/golden_vectors.json"><img src="https://img.shields.io/badge/Parity-15%2B4_%C2%B7_0_Drift-0f9d58?style=flat-square" alt="3-Way Parity"></a>
+  <a href="https://doi.org/10.5281/zenodo.25326209"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25326209.svg" alt="DOI 10.5281/zenodo.25326209"></a>
   <a href="https://github.com/inSeas0n/proofindexcert-frontier/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/proofindexcert-frontier/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0_%2F_CC--BY--4.0-5f6368?style=flat-square" alt="Licenses"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/Agents-llms.txt-7472fe?style=flat-square" alt="Agent Index"></a>
@@ -21,7 +21,7 @@
 
 # ProofIndexCert (`v1.0.0`): Proof-Carrying Theorem Hashing, SMT-LIB Lowering & Repo DAG Alignment
 
-**Author:** Jordan D. Endres (`Independent Researcher`, ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X), [jordanendres.com](https://jordanendres.com)) · **Preprint:** [Preprint PDF (`v1.0.0`)](https://github.com/inSeas0n/proofindexcert-frontier/releases/download/v1.0.0/proofindexcert-frontier-v1.0.0.pdf) ([LaTeX Source](paper/main.tex), [CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0))
+**Author:** Jordan D. Endres (`Independent Researcher`, ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X), [jordanendres.com](https://jordanendres.com)) · **Preprint:** [Preprint PDF (`v1.0.0`)](https://github.com/inSeas0n/proofindexcert-frontier/releases/download/v1.0.0/proofindexcert-frontier-v1.0.0.pdf) ([LaTeX Source](paper/main.tex), [CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0)) · **DOI:** [`10.5281/zenodo.25326209`](https://doi.org/10.5281/zenodo.25326209) (Concept [`10.5281/zenodo.25326208`](https://doi.org/10.5281/zenodo.25326208))
 
 > **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.
 

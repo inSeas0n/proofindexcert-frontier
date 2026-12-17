@@ -3,6 +3,14 @@ message: "If you use ProofIndexCert or its Lean 4.37.0 proofs/golden vectors, pl
 title: "ProofIndexCert: Proof-Carrying Modulo-Rewrite & Binder-Permutation Theorem Equivalence Hashing, Rewrite-Driven SMT-LIB Compilation & Dependency-Aware Formal Repository Alignment Certifier"
 version: "1.0.0"
 date-released: "2026-12-17"
+doi: "10.5281/zenodo.25326209"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25326209"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25326208"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 type: software
 authors:
   - family-names: "Endres"
